@@ -228,6 +228,7 @@ img {
 .hero .tagline {
     font-size: 1.5rem;
     margin-bottom: 1rem;
+    white-space: nowrap;
 }
 
 .hero .subtitle {
@@ -1787,15 +1788,20 @@ footer {
 
 .footer-logo p {
     color: var(--gray-color);
-    max-width: 400px;
+    white-space: nowrap;
+    margin: 0;
 }
 
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 2rem;
-    display: flex;
-    justify-content: space-between;
+    text-align: center;
     color: var(--gray-color);
+}
+
+.footer-bottom p {
+    white-space: nowrap;
+    margin: 0;
 }
 
 .contact p {
@@ -1851,7 +1857,6 @@ footer {
     }
     
     .footer-bottom {
-        flex-direction: column;
         text-align: center;
     }
     

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const mobileMenu = document.querySelector('.mobile-menu');
     const navLinks = document.querySelector('.nav-links');
     
-    if (mobileMenu) {
+    if (mobileMenu && navLinks) {
         mobileMenu.addEventListener('click', function() {
             navLinks.classList.toggle('active');
         });
@@ -16,6 +16,11 @@ document.addEventListener('DOMContentLoaded', function() {
     tabButtons.forEach(button => {
         button.addEventListener('click', function() {
             const tabId = this.getAttribute('data-tab');
+            const targetTab = document.getElementById(tabId);
+
+            if (!targetTab) {
+                return;
+            }
             
             // 移除所有按钮的active类
             tabButtons.forEach(btn => btn.classList.remove('active'));
@@ -25,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // 添加active类到当前按钮和对应内容
             this.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
+            targetTab.classList.add('active');
         });
     });
     
@@ -37,6 +42,9 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const subTabId = this.getAttribute('data-subtab');
             const parentTab = this.closest('.tab-content');
+            if (!parentTab) {
+                return;
+            }
             
             // 只在当前父标签页内切换
             const currentSubTabButtons = parentTab.querySelectorAll('.sub-tab-btn');
@@ -50,7 +58,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // 添加active类到当前按钮和对应内容
             this.classList.add('active');
-            document.getElementById(subTabId).classList.add('active');
+            const targetSubTab = parentTab.querySelector(`[id="${subTabId}"]`) || document.getElementById(subTabId);
+            if (targetSubTab) {
+                targetSubTab.classList.add('active');
+            }
         });
     });
     
@@ -93,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 
                 // 如果在移动设备上，关闭移动菜单
-                if (navLinks.classList.contains('active')) {
+                if (navLinks && navLinks.classList.contains('active')) {
                     navLinks.classList.remove('active');
                 }
             }
@@ -104,27 +115,29 @@ document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('.main-nav');
     let lastScrollTop = 0;
     
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        // 添加阴影效果
-        if (scrollTop > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-        
-        // 隐藏/显示导航栏（可选，取消注释以启用）
-        // if (scrollTop > lastScrollTop && scrollTop > 200) {
-        //     // 向下滚动
-        //     header.style.transform = 'translateY(-100%)';
-        // } else {
-        //     // 向上滚动
-        //     header.style.transform = 'translateY(0)';
-        // }
-        
-        lastScrollTop = scrollTop;
-    });
+    if (header) {
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // 添加阴影效果
+            if (scrollTop > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // 隐藏/显示导航栏（可选，取消注释以启用）
+            // if (scrollTop > lastScrollTop && scrollTop > 200) {
+            //     // 向下滚动
+            //     header.style.transform = 'translateY(-100%)';
+            // } else {
+            //     // 向上滚动
+            //     header.style.transform = 'translateY(0)';
+            // }
+            
+            lastScrollTop = scrollTop;
+        });
+    }
     
     // 添加CSS类用于滚动动画
     const animatedElements = document.querySelectorAll('.animated');
@@ -160,34 +173,67 @@ document.addEventListener('DOMContentLoaded', function() {
             // iOS/桌面端 weixin 协议可能被拦截，这里不阻止默认行为以尝试唤起微信
         });
     }
+
+    // 复制按钮事件处理
+    const copyButtons = document.querySelectorAll('.copy-btn');
+    copyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-copy-target');
+            if (targetId) {
+                copyToClipboard(targetId);
+            }
+        });
+    });
 });
 
 // 复制配置内容到剪贴板
 function copyToClipboard(elementId) {
     const element = document.getElementById(elementId);
+    if (!element) {
+        return;
+    }
+
     const text = element.textContent;
-    
-    navigator.clipboard.writeText(text).then(function() {
-        // 显示复制成功提示
-        const btn = document.querySelector('.copy-btn');
-        const originalText = btn.textContent;
-        btn.textContent = '已复制!';
-        btn.style.background = 'rgba(34, 197, 94, 0.2)';
-        btn.style.borderColor = 'rgba(34, 197, 94, 0.3)';
-        
+    const button = document.querySelector(`.copy-btn[data-copy-target="${elementId}"]`);
+
+    const showSuccess = () => {
+        if (!button) {
+            return;
+        }
+        const originalText = button.textContent;
+        button.textContent = '已复制!';
+        button.style.background = 'rgba(34, 197, 94, 0.2)';
+        button.style.borderColor = 'rgba(34, 197, 94, 0.3)';
+
         setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.background = 'rgba(255, 255, 255, 0.1)';
-            btn.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            button.textContent = originalText;
+            button.style.background = 'rgba(255, 255, 255, 0.1)';
+            button.style.borderColor = 'rgba(255, 255, 255, 0.2)';
         }, 2000);
-    }).catch(function(err) {
-        console.error('复制失败:', err);
-        // 备用方案：选中文本
+    };
+
+    const fallbackSelect = () => {
         const range = document.createRange();
         range.selectNode(element);
-        window.getSelection().removeAllRanges();
-        window.getSelection().addRange(range);
-    });
+        const selection = window.getSelection();
+        if (!selection) {
+            return;
+        }
+        selection.removeAllRanges();
+        selection.addRange(range);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+            showSuccess();
+        }).catch(err => {
+            console.error('复制失败:', err);
+            fallbackSelect();
+        });
+    } else {
+        console.warn('当前环境不支持 Clipboard API，将仅选中文本供手动复制。');
+        fallbackSelect();
+    }
 }
 
 // 计费估算器

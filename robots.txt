@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 允许所有搜索引擎访问
+Sitemap: https://www.doc.api4model.com/sitemap.xml
