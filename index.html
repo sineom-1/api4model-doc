@@ -45,6 +45,7 @@
                     <li><a href="#installation">安装指南</a></li>
                     <li><a href="#commands">命令参考</a></li>
                     <li><a href="#faq">常见问题</a></li>
+                    <li><button class="nav-contact-btn" id="navContactBtn">联系我们</button></li>
                     <li class="cta-button"><a href="https://www.api4model.com/console/topup" target="_blank">立即购买</a></li>
                 </ul>
                 <div class="mobile-menu">
@@ -63,6 +64,7 @@
                 <p class="subtitle">让 AI 编程更高效，让开发更简单</p>
                 <div class="cta-buttons">
                     <a href="https://www.api4model.com/console/topup" target="_blank" class="btn btn-primary">立即购买</a>
+                    <button class="btn btn-contact" id="contactBtn">联系我们</button>
                     <a href="https://www.api4model.com/console/token" target="_blank" class="btn btn-secondary">获取 API Key</a>
                     <a href="#installation" class="btn btn-outline">查看安装指南</a>
                 </div>
@@ -1357,6 +1359,35 @@ codex review</div>
 
         </div>
     </section>
+
+    <!-- 微信联系方式弹窗 -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>联系我们</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-weixin"></i>
+                        </div>
+                        <h4>微信客服</h4>
+                        <p>扫码添加好友或复制微信号</p>
+                        <div class="qr-container">
+                            <img src="https://youke1.picui.cn/s1/2025/10/21/68f7abb555057.png" alt="微信二维码" class="qr-code">
+                        </div>
+                        <div class="wechat-id-container">
+                            <span class="wechat-id-label">微信号：</span>
+                            <span class="wechat-id" id="wechatId">SS991472</span>
+                            <button class="copy-btn" id="copyWechatId">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <div class="container">

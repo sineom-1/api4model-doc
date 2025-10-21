@@ -184,6 +184,108 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // 联系我们弹窗功能
+    const contactBtn = document.getElementById('contactBtn');
+    const navContactBtn = document.getElementById('navContactBtn');
+    const contactModal = document.getElementById('contactModal');
+    const closeModal = document.getElementById('closeModal');
+    const copyWechatIdBtn = document.getElementById('copyWechatId');
+    const wechatIdElement = document.getElementById('wechatId');
+
+    // 打开弹窗的函数
+    function openContactModal() {
+        contactModal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // 防止背景滚动
+    }
+
+    // 英雄区的联系我们按钮
+    if (contactBtn && contactModal) {
+        contactBtn.addEventListener('click', openContactModal);
+    }
+
+    // 导航栏的联系我们按钮
+    if (navContactBtn && contactModal) {
+        navContactBtn.addEventListener('click', openContactModal);
+    }
+
+    // 关闭弹窗
+    function closeContactModal() {
+        contactModal.classList.remove('active');
+        document.body.style.overflow = ''; // 恢复滚动
+    }
+
+    if (closeModal) {
+        closeModal.addEventListener('click', closeContactModal);
+    }
+
+    // 点击背景关闭弹窗
+    if (contactModal) {
+        contactModal.addEventListener('click', function(e) {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    }
+
+    // ESC键关闭弹窗
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+            closeContactModal();
+        }
+    });
+
+    // 复制微信号功能
+    if (copyWechatIdBtn && wechatIdElement) {
+        copyWechatIdBtn.addEventListener('click', function() {
+            const wechatId = wechatIdElement.textContent;
+            
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(wechatId).then(() => {
+                    showCopySuccess(this);
+                }).catch(err => {
+                    console.error('复制失败:', err);
+                    fallbackCopy(wechatId, this);
+                });
+            } else {
+                fallbackCopy(wechatId, this);
+            }
+        });
+    }
+
+    // 显示复制成功状态
+    function showCopySuccess(button) {
+        const originalText = button.textContent;
+        button.textContent = '已复制!';
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove('copied');
+        }, 2000);
+    }
+
+    // 备用复制方法
+    function fallbackCopy(text, button) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            showCopySuccess(button);
+        } catch (err) {
+            console.error('复制失败:', err);
+            alert('复制失败，请手动复制微信号：' + text);
+        }
+        
+        document.body.removeChild(textArea);
+    }
 });
 
 // 复制配置内容到剪贴板
