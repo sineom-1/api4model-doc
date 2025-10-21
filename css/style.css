@@ -2331,3 +2331,347 @@ footer {
         font-size: 0.95rem;
     }
 } 
+/* ==================== 套餐配置章节样式 ==================== */
+
+.packages {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.package-guide {
+    margin-bottom: 4rem;
+}
+
+.guide-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.guide-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.guide-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(79, 70, 229, 0.15);
+    border-color: var(--primary-color);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.guide-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--dark-color);
+}
+
+.guide-card > p {
+    color: var(--gray-color);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.recommendation {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8edff 100%);
+    padding: 1.2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.recommendation strong {
+    display: block;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.recommendation p {
+    margin: 0;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+}
+
+/* 套餐对比表格 */
+.comparison-section {
+    margin-bottom: 4rem;
+}
+
+.table-scroll-container {
+    overflow-x: auto;
+    margin-top: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 900px;
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.comparison-table th {
+    padding: 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.comparison-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.check-icon {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.cross-icon {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.warning-icon {
+    color: var(--warning-color);
+    font-weight: bold;
+}
+
+/* 限速说明卡片 */
+.rate-limit-section {
+    margin-bottom: 4rem;
+}
+
+.rate-limit-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.rate-limit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--primary-color);
+}
+
+.rate-limit-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.rate-limit-card p {
+    margin-bottom: 1rem;
+    color: var(--gray-color);
+}
+
+.rate-limit-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.rate-limit-card ul li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--dark-color);
+}
+
+.rate-limit-card ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.rate-limit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.rate-column p {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--dark-color);
+}
+
+/* 套餐叠加规则 */
+.overlay-rules {
+    margin-bottom: 3rem;
+}
+
+.warning-box {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--warning-color);
+    margin: 2rem 0;
+}
+
+.warning-box h4 {
+    color: var(--warning-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.warning-box p {
+    color: var(--dark-color);
+    line-height: 1.8;
+}
+
+.example-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin: 2rem 0;
+}
+
+.example-section h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+}
+
+.example-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.example-step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.step-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+    height: fit-content;
+}
+
+.step-detail p {
+    margin-bottom: 0.8rem;
+    color: var(--dark-color);
+    line-height: 1.8;
+}
+
+.step-detail ul {
+    list-style: none;
+    padding-left: 1.5rem;
+}
+
+.step-detail ul li {
+    padding: 0.3rem 0;
+    position: relative;
+    color: var(--gray-color);
+}
+
+.step-detail ul li::before {
+    content: "▸";
+    position: absolute;
+    left: -1.2rem;
+    color: var(--primary-color);
+}
+
+.benefits-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefits-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.benefits-column ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.benefits-column ul li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--dark-color);
+}
+
+.benefits-column ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .guide-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .rate-limit-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .example-step {
+        flex-direction: column;
+    }
+    
+    .step-badge {
+        width: fit-content;
+    }
+    
+    .benefits-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .rate-limit-grid {
+        grid-template-columns: 1fr;
+    }
+}
