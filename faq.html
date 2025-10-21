@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - Api4Model</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .faq-page {
+            padding-top: 80px;
+        }
+        
+        .faq-section {
+            padding: 3rem 0;
+        }
+        
+        .faq-section:nth-child(odd) {
+            background-color: var(--light-color);
+        }
+        
+        .faq-section:nth-child(even) {
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:after {
+            content: '+';
+            font-size: 1.5rem;
+        }
+        
+        .faq-item.active .faq-question:after {
+            content: '-';
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 1000px;
+        }
+        
+        .faq-answer p {
+            margin-bottom: 1rem;
+        }
+        
+        .faq-answer ul {
+            padding-left: 1.5rem;
+            list-style-type: disc;
+            margin-bottom: 1rem;
+        }
+        
+        .faq-answer li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .note {
+            background-color: var(--accent-color);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+        }
+        
+        .note strong {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Api4Model</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#advantages">产品优势</a></li>
+                    <li><a href="index.html#installation">安装步骤</a></li>
+                    <li><a href="commands.html">命令参考</a></li>
+                    <li><a href="faq.html">常见问题</a></li>
+                    <li class="cta-button"><a href="https://www.api4model.com/console/topup" target="_blank">立即购买</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="faq-page">
+        <section class="faq-section">
+            <div class="container">
+                <h1 class="section-title">常见问题</h1>
+                <p class="section-description">解答您在使用 Claude Code 和 IDFairy API 过程中可能遇到的问题</p>
+                
+                <div class="search-container">
+                    <input type="text" id="faqSearch" class="search-box" placeholder="搜索问题...">
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <div class="container">
+                <div class="faq-container">
+                    <div class="faq-category">
+                        <h2 class="category-title">账户与配置问题</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Invalid API Key · Please run /login 怎么解决？</div>
+                            <div class="faq-answer">
+                                <p>这表明 Claude Code 没有检测到 ANTHROPIC_AUTH_TOKEN 和 ANTHROPIC_BASE_URL 环境变量。不用 /login，只需参考快速开始部分设置环境变量即可。</p>
+                                <p>请确保您已正确设置以下环境变量：</p>
+                                <div class="code-block">
+                                    # Windows (PowerShell)
+                                    [Environment]::SetEnvironmentVariable("ANTHROPIC_AUTH_TOKEN", "sk-xxx", "User")
+                                    [Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://one.api4model.com", "User")
+                                    
+                                    # macOS/Linux
+                                    echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.zshrc
+                                    echo 'export ANTHROPIC_BASE_URL="https://one.api4model.com"' >> ~/.zshrc
+                                    source ~/.zshrc
+                                </div>
+                                <p>请确保将 sk-xxx 替换为您从 <a href="https://www.api4model.com/console/token" target="_blank">https://www.api4model.com/console/token</a> 获取的实际 API 密钥。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">显示 `offline` 是什么原因？</div>
+                            <div class="faq-answer">
+                                <p>Claude Code 会通过检查是否能连接到 Google 来对网络进行判断。显示 `offline` 并不影响正常使用 Claude Code，只是表明 Claude Code 未能连接 Google。</p>
+                                <p>这通常是由于网络连接问题或防火墙设置导致的。即使显示 offline，只要您的 API 请求能正常发送到 IDFairy API 服务器，Claude Code 仍然可以正常工作。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">为什么浏览网页的 Fetch 会失败？</div>
+                            <div class="faq-answer">
+                                <p>这是因为 Claude Code 在访问网页前会调用 Claude 的服务来判断网页是否可以访问。需要保持国际互联网连接并进行全局代理。</p>
+                                <p>如果您使用代理，请确保：</p>
+                                <ul>
+                                    <li>代理已正确配置并启用</li>
+                                    <li>代理能够访问 Claude 服务器</li>
+                                    <li>没有特定的网站限制</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-category">
+                        <h2 class="category-title">使用问题</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何退出 Claude Code？</div>
+                            <div class="faq-answer">
+                                <p>按两次 Ctrl-C 或者两次 Ctrl-D 即可退出。</p>
+                                <p>您也可以在 Claude Code 交互界面中输入 <code>/exit</code> 命令来退出程序。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何更新 Claude Code？</div>
+                            <div class="faq-answer">
+                                <p>一行命令搞定：</p>
+                                <div class="code-block">claude update</div>
+                                <p>或者您也可以使用 npm 更新：</p>
+                                <div class="code-block">npm update -g @anthropic-ai/claude-code</div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">推荐使用哪个模型？</div>
+                            <div class="faq-answer">
+                                <p>推荐使用 <strong>Sonnet 模型</strong>，比 Opus 便宜 5 倍且智力相同。使用 <code>/model</code> 即可切换模型。</p>
+                                <p>在 Claude Code 中，您可以输入以下命令切换模型：</p>
+                                <div class="code-block">/model</div>
+                                <p>然后从列表中选择 Claude Sonnet 模型。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何在 IDE 中使用 Claude Code？</div>
+                            <div class="faq-answer">
+                                <p>Claude Code 可以与多种 IDE 集成，包括 VS Code、Cursor 等。步骤如下：</p>
+                                <ol>
+                                    <li>在 IDE 中安装 Claude Code 扩展（如果有）</li>
+                                    <li>在 IDE 的集成终端中运行 <code>claude</code> 命令</li>
+                                    <li>输入 <code>/ide</code> 命令</li>
+                                    <li>选择您当前使用的 IDE</li>
+                                </ol>
+                                <p>集成后，Claude Code 可以：</p>
+                                <ul>
+                                    <li>访问当前打开的文件</li>
+                                    <li>查看您选择的代码</li>
+                                    <li>直接在 IDE 中应用更改</li>
+                                    <li>查看诊断错误</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-category">
+                        <h2 class="category-title">错误与故障排除</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">出现 529、549 报错怎么解决？</div>
+                            <div class="faq-answer">
+                                <p>这是官方算力过载导致的，通常是服务器负载过高。建议稍后重试，或者联系技术支持。</p>
+                                <p>这些错误代码表示服务器暂时无法处理您的请求。您可以：</p>
+                                <ul>
+                                    <li>等待几分钟后重试</li>
+                                    <li>检查 IDFairy API 状态页面是否有服务中断公告</li>
+                                    <li>联系客服获取帮助</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">API Error: Cannot read properties of undefined (reading 'filter') 报错？</div>
+                            <div class="faq-answer">
+                                <p>程序已修复，仍出现则为本地网络波动导致。线路支持直连，必要时可切换其他线路解决。</p>
+                                <p>如果您仍然遇到此错误，可以尝试：</p>
+                                <ul>
+                                    <li>检查您的网络连接</li>
+                                    <li>确认 API 密钥是否正确</li>
+                                    <li>尝试重启 Claude Code</li>
+                                    <li>联系客服获取最新的线路信息</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">为什么 Claude Code 有时会生成不完整的代码？</div>
+                            <div class="faq-answer">
+                                <p>这可能是由于以下原因导致的：</p>
+                                <ul>
+                                    <li>请求被中断或超时</li>
+                                    <li>模型达到了输出长度限制</li>
+                                    <li>网络连接不稳定</li>
+                                </ul>
+                                <p>解决方法：</p>
+                                <ul>
+                                    <li>尝试重新发送请求</li>
+                                    <li>将复杂任务拆分为多个小任务</li>
+                                    <li>明确指定您需要完整代码</li>
+                                    <li>使用 <code>/model</code> 命令切换到可能有更高输出限制的模型</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何解决 "Rate limit exceeded" 错误？</div>
+                            <div class="faq-answer">
+                                <p>这表示您已达到 API 调用的速率限制。解决方法：</p>
+                                <ul>
+                                    <li>等待一段时间后再试</li>
+                                    <li>减少短时间内的请求频率</li>
+                                    <li>考虑升级您的 API 计划以获取更高的速率限制</li>
+                                    <li>优化代码以减少不必要的 API 调用</li>
+                                </ul>
+                                <p>如果您经常遇到此问题，请联系客服了解更适合您使用场景的方案。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-category">
+                        <h2 class="category-title">计费与账户</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Api4Model 的计费方式是怎样的？</div>
+                            <div class="faq-answer">
+                                <p>Api4Model 采用按量计费模式，具有以下特点：</p>
+                                <ul>
+                                    <li>全站汇率 1 人民币 = 1 美元</li>
+                                    <li>Claude Code 专用分组 0.8倍率</li>
+                                    <li>折合 1 人民币 = 官方 1.25 美元 = 官方 8.75 人民币</li>
+                                    <li>支持缓存计费，可以节省重复请求的成本</li>
+                                    <li>稳定可靠，用量更省</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何查看我的 API 使用情况和余额？</div>
+                            <div class="faq-answer">
+                                <p>您可以通过以下步骤查看 API 使用情况和余额：</p>
+                                <ol>
+                                    <li>登录 <a href="https://www.api4model.com/console" target="_blank">https://www.api4model.com/console</a></li>
+                                    <li>在控制台首页可以看到账户余额</li>
+                                    <li>点击"使用记录"查看详细的 API 调用历史</li>
+                                    <li>在"统计分析"页面可以查看使用趋势和消费分析</li>
+                                </ol>
+                                <p>您也可以在 Claude Code 中使用 <code>/status</code> 命令查看基本账户信息。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">如何充值账户？</div>
+                            <div class="faq-answer">
+                                <p>您可以通过以下步骤为账户充值：</p>
+                                <ol>
+                                    <li>登录 <a href="https://www.api4model.com/console" target="_blank">https://www.api4model.com/console</a></li>
+                                    <li>点击"充值"按钮</li>
+                                    <li>选择充值金额</li>
+                                    <li>选择支付方式（支持微信、支付宝等）</li>
+                                    <li>完成支付流程</li>
+                                </ol>
+                                <p>充值成功后，金额会立即添加到您的账户余额中，可以立即使用。</p>
+                                <p>如需批量充值或企业账单，请联系客服获取更多信息。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Api4Model</h3>
+                    <p>为 Claude Code 用户提供的高质量 API 服务，让 AI 编程更高效，让开发更简单。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Api4Model. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ 手风琴效果
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    
+                    // 切换当前项的active类
+                    faqItem.classList.toggle('active');
+                });
+            });
+            
+            // FAQ 搜索功能
+            const searchBox = document.getElementById('faqSearch');
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            searchBox.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

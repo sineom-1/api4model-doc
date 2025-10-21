@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>命令参考 - Api4Model</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .commands-page {
+            padding-top: 80px;
+        }
+        
+        .commands-section {
+            padding: 3rem 0;
+        }
+        
+        .commands-section:nth-child(odd) {
+            background-color: var(--light-color);
+        }
+        
+        .commands-section:nth-child(even) {
+            background-color: white;
+        }
+        
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .command-table th,
+        .command-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .command-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .command-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .command-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .command-name {
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .command-category {
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .category-description {
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .command-example {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .example-section {
+            margin-top: 4rem;
+        }
+        
+        .example-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .example-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .example-card h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .example-card p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Api4Model</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#advantages">产品优势</a></li>
+                    <li><a href="index.html#installation">安装步骤</a></li>
+                    <li><a href="commands.html">命令参考</a></li>
+                    <li><a href="index.html#faq">常见问题</a></li>
+                    <li class="cta-button"><a href="https://www.api4model.com/console/topup" target="_blank">立即购买</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="commands-page">
+        <section class="commands-section">
+            <div class="container">
+                <h1 class="section-title">命令参考</h1>
+                <p class="section-description">Claude Code 命令详解，助您高效使用 AI 编程助手</p>
+                
+                <div class="search-container">
+                    <input type="text" id="commandSearch" class="search-box" placeholder="搜索命令...">
+                </div>
+            </div>
+        </section>
+        
+        <section class="commands-section">
+            <div class="container">
+                <div class="command-category">
+                    <h2 class="category-title">基础命令</h2>
+                    <p class="category-description">Claude Code 的核心命令，用于基础交互和操作</p>
+                    
+                    <table class="command-table">
+                        <thead>
+                            <tr>
+                                <th>命令</th>
+                                <th>描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="command-name">/help</td>
+                                <td>显示可用命令列表和简短描述</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/clear</td>
+                                <td>清除当前会话历史记录</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/exit</td>
+                                <td>退出 Claude Code</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/model</td>
+                                <td>选择或更改 AI 模型</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/status</td>
+                                <td>查看账户和系统状态</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/update</td>
+                                <td>检查并更新到最新版本</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="command-category">
+                    <h2 class="category-title">文件操作命令</h2>
+                    <p class="category-description">用于处理文件和代码的命令</p>
+                    
+                    <table class="command-table">
+                        <thead>
+                            <tr>
+                                <th>命令</th>
+                                <th>描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="command-name">/edit</td>
+                                <td>打开文件进行编辑</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/file</td>
+                                <td>查看或创建文件</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/diff</td>
+                                <td>查看文件变更</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/ls</td>
+                                <td>列出目录内容</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/cd</td>
+                                <td>更改当前工作目录</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/grep</td>
+                                <td>在文件中搜索文本</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="command-category">
+                    <h2 class="category-title">Git 命令</h2>
+                    <p class="category-description">与 Git 版本控制相关的命令</p>
+                    
+                    <table class="command-table">
+                        <thead>
+                            <tr>
+                                <th>命令</th>
+                                <th>描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="command-name">/commit</td>
+                                <td>创建 Git 提交</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/branch</td>
+                                <td>创建或切换 Git 分支</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/pr</td>
+                                <td>创建拉取请求</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/pr_comments</td>
+                                <td>查看拉取请求评论</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="command-category">
+                    <h2 class="category-title">高级命令</h2>
+                    <p class="category-description">增强功能和特殊用途的命令</p>
+                    
+                    <table class="command-table">
+                        <thead>
+                            <tr>
+                                <th>命令</th>
+                                <th>描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="command-name">/browse</td>
+                                <td>浏览网页获取信息</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/ide</td>
+                                <td>连接到 IDE</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/login</td>
+                                <td>登录到您的 Anthropic 账户</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/logout</td>
+                                <td>从您的 Anthropic 账户登出</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/memory</td>
+                                <td>编辑 CLAUDE.md 内存文件</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/permissions</td>
+                                <td>查看或更新权限</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/review</td>
+                                <td>请求代码审查</td>
+                            </tr>
+                            <tr>
+                                <td class="command-name">/vim</td>
+                                <td>进入 vim 模式，在插入和命令模式之间切换</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="example-section">
+                    <h2 class="example-title">实战场景示例</h2>
+                    
+                    <div class="example-card">
+                        <h4>基础代码生成</h4>
+                        <p>启动交互模式并生成代码：</p>
+                        <div class="command-example">
+                            # 启动交互模式
+                            claude
+                            
+                            # 在交互模式中输入需求
+                            > 请帮我写一个 Python 函数，用于计算斐波那契数列
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h4>代码审查和修复</h4>
+                        <p>使用 Claude Code 进行代码审查和修复：</p>
+                        <div class="command-example">
+                            # 一次性任务：修复构建错误
+                            claude "fix the build error"
+                            
+                            # 代码审查
+                            claude -p "review this code for potential bugs and improvements"
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h4>自动化 Git 操作</h4>
+                        <p>使用 Claude Code 自动处理 Git 操作：</p>
+                        <div class="command-example">
+                            # 自动创建提交
+                            claude commit
+                            
+                            # 自动翻译并提交 PR
+                            claude -p "If there are new text strings, translate them into French and raise a PR for @lang-fr-team to review"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="command-category">
+                    <h2 class="category-title">高级功能</h2>
+                    
+                    <div class="example-card">
+                        <h4>IDE 集成</h4>
+                        <p>将 Claude Code 与 IDE 集成：</p>
+                        <ol>
+                            <li>在 IDE 中安装 Claude Code 扩展</li>
+                            <li>在集成终端中运行 claude</li>
+                            <li>输入 /ide 选择 IDE 作为链接的 IDE</li>
+                        </ol>
+                        <p>集成功能包括：</p>
+                        <ul>
+                            <li>差异查看：代码更改直接在 IDE 差异查看器中显示</li>
+                            <li>选择上下文：IDE 中的当前选择/标签页自动与 Claude Code 共享</li>
+                            <li>诊断共享：IDE 中的诊断错误自动与 Claude 共享</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h4>团队规范配置</h4>
+                        <p>创建 CLAUDE.md 文件来定义团队规范：</p>
+                        <div class="command-example">
+                            # CLAUDE.md
+                            
+                            ## 代码风格
+                            - 使用 TypeScript 严格模式
+                            - 遵循 ESLint 配置
+                            - 使用 Prettier 格式化
+                            
+                            ## Git 流程
+                            - 使用 conventional commits
+                            - 每个 PR 需要至少一个审查者
+                            - 合并前运行所有测试
+                            
+                            ## 测试要求
+                            - 新功能必须有单元测试
+                            - 覆盖率不低于 80%
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h4>脚本集成</h4>
+                        <p>批量处理文件：</p>
+                        <div class="command-example">
+                            # 处理单个文件
+                            cat mycode.py | claude -p "Review this code for bugs"
+                            
+                            # 批量处理多个文件
+                            for file in *.js; do
+                                echo "Processing $file..."
+                                claude -p "Add JSDoc comments to this file:" < "$file" > "${file}.documented"
+                            done
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Api4Model</h3>
+                    <p>为 Claude Code 用户提供的高质量 API 服务，让 AI 编程更高效，让开发更简单。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Api4Model. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 命令搜索功能
+            const searchBox = document.getElementById('commandSearch');
+            const commandRows = document.querySelectorAll('.command-table tbody tr');
+            
+            searchBox.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                commandRows.forEach(row => {
+                    const commandName = row.querySelector('.command-name').textContent.toLowerCase();
+                    const commandDesc = row.querySelector('td:last-child').textContent.toLowerCase();
+                    
+                    if (commandName.includes(searchTerm) || commandDesc.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
