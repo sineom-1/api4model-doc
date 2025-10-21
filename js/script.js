@@ -29,6 +29,31 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // 子标签页切换
+    const subTabButtons = document.querySelectorAll('.sub-tab-btn');
+    const subTabContents = document.querySelectorAll('.sub-tab-content');
+    
+    subTabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const subTabId = this.getAttribute('data-subtab');
+            const parentTab = this.closest('.tab-content');
+            
+            // 只在当前父标签页内切换
+            const currentSubTabButtons = parentTab.querySelectorAll('.sub-tab-btn');
+            const currentSubTabContents = parentTab.querySelectorAll('.sub-tab-content');
+            
+            // 移除所有按钮的active类
+            currentSubTabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // 移除所有内容的active类
+            currentSubTabContents.forEach(content => content.classList.remove('active'));
+            
+            // 添加active类到当前按钮和对应内容
+            this.classList.add('active');
+            document.getElementById(subTabId).classList.add('active');
+        });
+    });
+    
     // 手风琴效果
     const accordionHeaders = document.querySelectorAll('.accordion-header');
     

@@ -607,366 +607,77 @@
                 
                 <!-- Claude Code 安装 -->
                 <div class="tab-content active" id="claude-install">
-                    <div class="installation-steps">
-                        <div class="step-container">
-                            <span class="step-number">1</span>
-                            <h4 class="step-title">安装 Node.js</h4>
-                            <div class="step-content">
-                                <p>Claude Code 需要 Node.js 18 或更高版本。</p>
-                                <div class="platform-specific">
-                                    <div class="platform-item">
-                                        <strong>Windows:</strong>
-                                        <p>访问 <a href="https://nodejs.cn/download/current" target="_blank">Node.js 官网</a>下载安装包，安装后验证：</p>
-                                        <div class="code-block">node -v</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>macOS:</strong>
-                                        <div class="code-block">brew install node</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>Linux:</strong>
-                                        <div class="code-block">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
-source ~/.bashrc
-nvm install --lts</div>
-                                    </div>
-                                </div>
+                    <h3 class="install-subtitle">⚡ Claude Code 快速开始</h3>
+                    <p class="config-description">只需三步，即可开始使用 Claude Code</p>
+                    
+                    <div class="quick-config-steps">
+                        <div class="quick-config-step">
+                            <div class="config-step-number">1</div>
+                            <div class="config-step-content">
+                                <h4>安装 Claude Code</h4>
+                                <p>确保已安装 Node.js 18+，然后运行：</p>
+                                <div class="code-block"># 全局安装 Claude Code
+npm install -g @anthropic-ai/claude-code
+
+# 验证安装
+claude --version</div>
+                                <p style="margin-top: 1rem; color: var(--gray-color);">
+                                    如未安装 Node.js，请访问 <a href="https://nodejs.cn/download/current" target="_blank">Node.js 官网</a> 下载安装
+                                </p>
                             </div>
                         </div>
                         
-                        <div class="step-container">
-                            <span class="step-number">2</span>
-                            <h4 class="step-title">安装 Claude Code</h4>
-                            <div class="step-content">
-                                <p>使用 npm 全局安装：</p>
-                                <div class="code-block">npm install -g @anthropic-ai/claude-code</div>
-                                <p>验证安装：</p>
-                                <div class="code-block">claude --version</div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">3</span>
-                            <h4 class="step-title">获取 API 令牌</h4>
-                            <div class="step-content">
-                                <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a> 进行以下操作：</p>
-                                <ul>
+                        <div class="quick-config-step">
+                            <div class="config-step-number">2</div>
+                            <div class="config-step-content">
+                                <h4>获取 API Key</h4>
+                                <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>，创建令牌：</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem;">
                                     <li>点击控制台 → API 令牌页面</li>
                                     <li>点击 <strong>添加令牌</strong></li>
-                                    <li><strong>令牌分组请选择：Claude Code 专用（务必选择此分组）</strong></li>
-                                    <li>令牌名称随意填写</li>
-                                    <li>额度建议：设置为无限额度</li>
+                                    <li><strong>令牌分组必须选择：Claude Code 专用</strong></li>
+                                    <li>令牌名称随意，额度建议设置为无限</li>
                                     <li>复制生成的令牌（以 sk- 开头）</li>
                                 </ul>
                             </div>
                         </div>
                         
-                        <div class="step-container">
-                            <span class="step-number">4</span>
-                            <h4 class="step-title">配置环境变量</h4>
-                            <div class="step-content">
-                                <div class="note">
-                                    <strong>重要：</strong>请将下方的 <code>sk-xxx</code> 替换为您在控制台生成的 API 令牌！
-                                </div>
+                        <div class="quick-config-step">
+                            <div class="config-step-number">3</div>
+                            <div class="config-step-content">
+                                <h4>创建配置文件</h4>
+                                <p>创建 <code>~/.claude/settings.json</code> 文件（Windows: <code>%USERPROFILE%\.claude\settings.json</code>）</p>
                                 
-                                <div class="platform-specific">
-                                    <div class="platform-item">
-                                        <strong>Windows（图形化配置 - 推荐）：</strong>
-                                        <ol>
-                                            <li>右键点击 "此电脑" → 选择 "属性"</li>
-                                            <li>点击 "高级系统设置" → "环境变量"</li>
-                                            <li>在 "系统变量" 部分点击 "新建"</li>
-                                            <li>添加以下两个变量：
-                                                <ul>
-                                                    <li>变量名：<code>ANTHROPIC_AUTH_TOKEN</code>，变量值：<code>sk-xxx</code></li>
-                                                    <li>变量名：<code>ANTHROPIC_BASE_URL</code>，变量值：<code>https://one.api4model.com</code></li>
-                                                </ul>
-                                            </li>
-                                            <li>点击 "确定" 保存并重启终端</li>
-                                        </ol>
-                                        
-                                        <strong>Windows（PowerShell）：</strong>
-                                        <div class="code-block">[Environment]::SetEnvironmentVariable("ANTHROPIC_AUTH_TOKEN", "sk-xxx", "User")
-[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://one.api4model.com", "User")</div>
+                                <div class="platform-commands">
+                                    <div class="platform-cmd">
+                                        <strong>📁 Windows:</strong>
+                                        <div class="code-block"># 创建配置目录
+mkdir %USERPROFILE%\.claude
+
+# 创建并编辑配置文件
+notepad %USERPROFILE%\.claude\settings.json</div>
                                     </div>
-                                    
-                                    <div class="platform-item">
-                                        <strong>macOS / Linux（永久配置）：</strong>
-                                        <p>编辑配置文件（macOS 使用 ~/.zshrc，Linux 使用 ~/.bashrc）：</p>
-                                        <div class="code-block">echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.zshrc
-echo 'export ANTHROPIC_BASE_URL="https://one.api4model.com"' >> ~/.zshrc
-source ~/.zshrc</div>
+                                    <div class="platform-cmd">
+                                        <strong>📁 macOS / Linux:</strong>
+                                        <div class="code-block"># 创建配置目录
+mkdir -p ~/.claude
+
+# 创建并编辑配置文件
+nano ~/.claude/settings.json</div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">5</span>
-                            <h4 class="step-title">启动 Claude Code</h4>
-                            <div class="step-content">
-                                <p>进入项目目录并启动：</p>
-                                <div class="code-block">cd your-project-folder
-claude</div>
-                                
-                                <p><strong>首次启动配置：</strong></p>
-                                <ul>
-                                    <li>✅ 选择喜欢的主题（回车）</li>
-                                    <li>✅ 确认安全须知（回车）</li>
-                                    <li>✅ 使用默认 Terminal 配置（回车）</li>
-                                    <li>✅ 信任工作目录（回车）</li>
-                                    <li>🚀 开始编程！</li>
-                                </ul>
                             </div>
                         </div>
                     </div>
-                </div>
-                
-                <!-- CodeX 安装 -->
-                <div class="tab-content" id="codex-install">
-                    <div class="installation-steps">
-                        <div class="step-container">
-                            <span class="step-number">1</span>
-                            <h4 class="step-title">安装 CodeX CLI</h4>
-                            <div class="step-content">
-                                <p>根据您的操作系统选择安装方式：</p>
-                                
-                                <div class="platform-specific">
-                                    <div class="platform-item">
-                                        <strong>Windows:</strong>
-                                        <div class="code-block">npm install -g @openai/codex-cli</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>macOS:</strong>
-                                        <div class="code-block">brew install codex
-# 或者使用 npm
-npm install -g @openai/codex-cli</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>Linux:</strong>
-                                        <div class="code-block">npm install -g @openai/codex-cli</div>
-                                    </div>
-                                </div>
-                                
-                                <p>验证安装：</p>
-                                <div class="code-block">codex --version</div>
-                            </div>
+                    
+                    <div class="config-example">
+                        <div class="config-header">
+                            <span>settings.json 配置内容</span>
+                            <button class="copy-btn" onclick="copyToClipboard('claude-config-content')">复制配置</button>
                         </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">2</span>
-                            <h4 class="step-title">获取 CodeX API 令牌</h4>
-                            <div class="step-content">
-                                <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>：</p>
-                                <ul>
-                                    <li>点击 <strong>添加令牌</strong></li>
-                                    <li><strong>令牌分组选择：CodeX 专用（务必选择此分组）</strong></li>
-                                    <li>令牌名称随意填写</li>
-                                    <li>复制生成的令牌</li>
-                                </ul>
-                                <div class="note">
-                                    <strong>注意：</strong>CodeX 专用令牌与 Claude Code 令牌不同，请务必选择正确的分组！
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">3</span>
-                            <h4 class="step-title">创建配置目录</h4>
-                            <div class="step-content">
-                                <p>创建 CodeX 配置目录：</p>
-                                
-                                <div class="platform-specific">
-                                    <div class="platform-item">
-                                        <strong>Windows:</strong>
-                                        <div class="code-block">mkdir %USERPROFILE%\.codex
-cd %USERPROFILE%\.codex</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>macOS / Linux:</strong>
-                                        <div class="code-block">mkdir -p ~/.codex
-cd ~/.codex</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">4</span>
-                            <h4 class="step-title">创建配置文件</h4>
-                            <div class="step-content">
-                                <h5>创建 config.toml</h5>
-                                <p>在 <code>~/.codex/</code> 目录下创建 <code>config.toml</code> 文件，填入以下内容：</p>
-                                <div class="code-block">[api]
-base_url = "https://one.api4model.com/v1"
-timeout = 600000
-
-[client]
-max_tokens = 32000</div>
-                                
-                                <h5>创建 auth.json</h5>
-                                <p>在 <code>~/.codex/</code> 目录下创建 <code>auth.json</code> 文件，填入以下内容：</p>
-                                <div class="code-block">{
-  "OPENAI_API_KEY": "替换为您的 CodeX 专用令牌",
-  "api_base": "https://one.api4model.com/v1"
-}</div>
-                                
-                                <div class="note">
-                                    <strong>重要：</strong>请将 <code>OPENAI_API_KEY</code> 的值替换为您在控制台获取的 CodeX 专用令牌！
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">5</span>
-                            <h4 class="step-title">设置环境变量（可选）</h4>
-                            <div class="step-content">
-                                <p>除了配置文件外，也可以使用环境变量：</p>
-                                
-                                <div class="platform-specific">
-                                    <div class="platform-item">
-                                        <strong>Windows:</strong>
-                                        <div class="code-block">setx OPENAI_API_KEY "your-codex-token"
-setx OPENAI_API_BASE "https://one.api4model.com/v1"</div>
-                                    </div>
-                                    <div class="platform-item">
-                                        <strong>macOS / Linux:</strong>
-                                        <div class="code-block">echo 'export OPENAI_API_KEY="your-codex-token"' >> ~/.zshrc
-echo 'export OPENAI_API_BASE="https://one.api4model.com/v1"' >> ~/.zshrc
-source ~/.zshrc</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">6</span>
-                            <h4 class="step-title">开始使用 CodeX</h4>
-                            <div class="step-content">
-                                <p>常用 CodeX 命令：</p>
-                                <div class="code-block"># 代码分析
-codex analyze
-
-# 生成提交信息
-codex commit
-
-# 代码重构建议
-codex refactor
-
-# 代码质量评估
-codex review</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- VSCode 扩展配置 -->
-                <div class="tab-content" id="vscode-config">
-                    <div class="installation-steps">
-                        <div class="step-container">
-                            <span class="step-number">1</span>
-                            <h4 class="step-title">VSCode 扩展说明</h4>
-                            <div class="step-content">
-                                <p>如果您使用了 ChatGPT/CodeX 相关的 VSCode 扩展插件，可以通过配置 settings.json 文件来使用 Api4Model 服务。</p>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">2</span>
-                            <h4 class="step-title">打开 settings.json</h4>
-                            <div class="step-content">
-                                <p>使用快捷键打开 VSCode 的 settings.json 文件：</p>
-                                <ul>
-                                    <li><strong>Windows:</strong> <code>Ctrl+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
-                                    <li><strong>macOS:</strong> <code>Cmd+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
-                                    <li><strong>Linux:</strong> <code>Ctrl+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
-                                </ul>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">3</span>
-                            <h4 class="step-title">添加配置</h4>
-                            <div class="step-content">
-                                <p>在 settings.json 文件中添加以下配置：</p>
-                                <div class="code-block">{
-  "chatgpt.apiBase": "https://one.api4model.com/v1",
-  "chatgpt.config": {
-    "preferred_auth_method": "apikey"
-  }
-}</div>
-                                
-                                <div class="note">
-                                    <strong>配置说明：</strong>
-                                    <ul>
-                                        <li>请确保您的 API Token 已经在扩展设置中正确配置</li>
-                                        <li>配置完成后重启 VSCode 以确保设置生效</li>
-                                        <li>使用 CodeX 专用 Token 以获得最佳体验</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="step-container">
-                            <span class="step-number">4</span>
-                            <h4 class="step-title">配置 API 令牌</h4>
-                            <div class="step-content">
-                                <p>在 VSCode 扩展设置中配置您的 API 令牌：</p>
-                                <ol>
-                                    <li>打开 VSCode 设置（<code>Ctrl+,</code> 或 <code>Cmd+,</code>）</li>
-                                    <li>搜索您安装的 ChatGPT/CodeX 扩展</li>
-                                    <li>找到 API Key 设置项</li>
-                                    <li>填入您在 Api4Model 控制台获取的令牌</li>
-                                    <li>保存并重启 VSCode</li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="quick-start">
-        <div class="container">
-            <h2 class="section-title">⚡ 快速开始</h2>
-            <p class="section-description">只需两步，即可开始使用 Claude Code 或 CodeX 配合 Api4Model API：</p>
-            
-            <div class="quick-steps">
-                <div class="quick-step">
-                    <div class="step-number">1</div>
-                    <h3>获取 API Key</h3>
-                    <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>，创建对应产品的专用分组令牌</p>
-                </div>
-                <div class="quick-step">
-                    <div class="step-number">2</div>
-                    <h3>配置环境</h3>
-                    <p>根据上方<a href="#installation">安装指南</a>设置环境变量或配置文件</p>
-                </div>
-            </div>
-            
-            <div class="settings-config">
-                <h3>settings.json 配置</h3>
-                <p class="config-description">另一种永久配置方法</p>
-                
-                <div class="config-locations">
-                    <div class="config-item">
-                        <strong>配置位置</strong>
-                        <ul>
-                            <li><strong>Mac:</strong> ~/.claude/settings.json 或 .claude/settings.json</li>
-                            <li><strong>Windows:</strong> %USERPROFILE%\.claude\settings.json</li>
-                            <li><strong>Linux:</strong> ~/.claude/settings.json</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="config-example">
-                    <div class="config-header">
-                        <span>settings.json</span>
-                        <button class="copy-btn" onclick="copyToClipboard('config-content')">复制配置</button>
-                    </div>
-                    <pre class="config-content" id="config-content">{
+                        <pre class="config-content" id="claude-config-content">{
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "替换为Claude Code专用分组令牌key",
+    "ANTHROPIC_AUTH_TOKEN": "替换为您的Claude Code专用令牌",
     "ANTHROPIC_BASE_URL": "https://one.api4model.com",
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32000",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
@@ -977,38 +688,616 @@ codex review</div>
     "deny": []
   }
 }</pre>
+                    </div>
+                    
+                    <div class="env-variables">
+                        <h4>⚙️ 配置参数说明</h4>
+                        <div class="env-list">
+                            <div class="env-item">
+                                <strong>ANTHROPIC_AUTH_TOKEN</strong>
+                                <span>您在 Api4Model 控制台创建的 Claude Code 专用 API 密钥</span>
+                            </div>
+                            <div class="env-item">
+                                <strong>ANTHROPIC_BASE_URL</strong>
+                                <span>Api4Model API 服务地址：https://one.api4model.com</span>
+                            </div>
+                            <div class="env-item">
+                                <strong>CLAUDE_CODE_MAX_OUTPUT_TOKENS</strong>
+                                <span>最大输出 Token 数量（建议 32000）</span>
+                            </div>
+                            <div class="env-item">
+                                <strong>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</strong>
+                                <span>禁用非必要网络流量（提升性能和稳定性）</span>
+                            </div>
+                            <div class="env-item">
+                                <strong>API_TIMEOUT_MS</strong>
+                                <span>API 请求超时时间（600000ms = 10分钟）</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="usage-tip">
+                        <div class="tip-icon">💡</div>
+                        <div class="tip-content">
+                            <strong>开始使用</strong>
+                            <p>配置完成后，在任意项目目录运行 <code>claude</code> 命令即可开始编程。首次启动需要选择主题、确认安全须知等，按回车使用默认配置即可。</p>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="env-variables">
-                    <h4>环境变量说明</h4>
-                    <div class="env-list">
-                        <div class="env-item">
-                            <strong>ANTHROPIC_AUTH_TOKEN</strong>
-                            <span>您在 Api4Model 控制台创建的 API 密钥</span>
+
+
+                <!-- CodeX 安装 -->
+                <div class="tab-content" id="codex-install">
+                    <h3 class="install-subtitle">CodeX 安装指南</h3>
+                    
+                    <div class="sub-tabs">
+                        <div class="sub-tab-header">
+                            <button class="sub-tab-btn active" data-subtab="codex-windows">Windows</button>
+                            <button class="sub-tab-btn" data-subtab="codex-macos">macOS</button>
+                            <button class="sub-tab-btn" data-subtab="codex-linux">Linux</button>
                         </div>
-                        <div class="env-item">
-                            <strong>ANTHROPIC_BASE_URL</strong>
-                            <span>Api4Model API 服务地址</span>
+                        
+                        <!-- Windows -->
+                        <div class="sub-tab-content active" id="codex-windows">
+                            <div class="installation-steps">
+                                <div class="step-container">
+                                    <span class="step-number">1</span>
+                                    <h4 class="step-title">系统要求</h4>
+                                    <div class="step-content">
+                                        <ul>
+                                            <li>Windows 10 或 Windows 11</li>
+                                            <li>Node.js 18+</li>
+                                            <li>网络连接</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">2</span>
+                                    <h4 class="step-title">安装 CodeX CLI</h4>
+                                    <div class="step-content">
+                                        <p>打开命令提示符 (CMD) 或 PowerShell，运行：</p>
+                                        <div class="code-block"># 全局安装 CodeX CLI
+npm install -g @openai/codex-cli</div>
+                                        <p>验证安装：</p>
+                                        <div class="code-block"># 验证 CodeX 版本
+codex --version</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">3</span>
+                                    <h4 class="step-title">获取 CodeX API 令牌</h4>
+                                    <div class="step-content">
+                                        <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>：</p>
+                                        <ul>
+                                            <li>点击 <strong>添加令牌</strong></li>
+                                            <li><strong>令牌分组选择：CodeX 专用（务必选择此分组）</strong></li>
+                                            <li>令牌名称随意填写</li>
+                                            <li>复制生成的令牌</li>
+                                        </ul>
+                                        <div class="note">
+                                            <strong>注意：</strong>CodeX 专用令牌与 Claude Code 令牌不同，请务必选择正确的分组！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">4</span>
+                                    <h4 class="step-title">创建配置目录</h4>
+                                    <div class="step-content">
+                                        <p>创建 CodeX 配置目录：</p>
+                                        <div class="code-block"># 创建配置目录
+mkdir %USERPROFILE%\.codex
+
+# 进入配置目录
+cd %USERPROFILE%\.codex</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">5</span>
+                                    <h4 class="step-title">创建配置文件</h4>
+                                    <div class="step-content">
+                                        <h5>创建 config.toml</h5>
+                                        <p>在 <code>%USERPROFILE%\.codex\</code> 目录下创建 <code>config.toml</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">model_provider = "api4model"
+model = "gpt-5-codex"
+model_reasoning_effort = "high"
+disable_response_storage = true
+
+[model_providers.api4model]
+name = "api4model"
+base_url = "https://one.api4model.com/v1"
+wire_api = "responses"</div>
+                                        
+                                        <p><strong>配置说明：</strong></p>
+                                        <ul>
+                                            <li><code>model_provider</code>: 模型提供商名称</li>
+                                            <li><code>model</code>: 使用的模型（gpt-5-codex）</li>
+                                            <li><code>model_reasoning_effort</code>: 推理强度（high/medium/low）</li>
+                                            <li><code>disable_response_storage</code>: 禁用响应存储</li>
+                                            <li><code>base_url</code>: Api4Model API 服务地址</li>
+                                            <li><code>wire_api</code>: API 响应格式</li>
+                                        </ul>
+                                        
+                                        <h5>创建 auth.json</h5>
+                                        <p>在 <code>%USERPROFILE%\.codex\</code> 目录下创建 <code>auth.json</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">{
+  "OPENAI_API_KEY": "替换为您的 CodeX 专用令牌"
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>重要：</strong>请将 <code>OPENAI_API_KEY</code> 的值替换为您在控制台获取的 CodeX 专用令牌！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">6</span>
+                                    <h4 class="step-title">设置环境变量（可选）</h4>
+                                    <div class="step-content">
+                                        <p>除了配置文件外，也可以通过环境变量设置 API 密钥：</p>
+                                        <div class="code-block"># 设置 CodeX API 密钥
+setx OPENAI_API_KEY "your-codex-token"</div>
+                                        <div class="note">
+                                            <strong>注意：</strong>环境变量设置后需要重启终端才能生效。API 基础 URL 已在 config.toml 中配置。
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">7</span>
+                                    <h4 class="step-title">开始使用 CodeX</h4>
+                                    <div class="step-content">
+                                        <p>常用 CodeX 命令：</p>
+                                        <div class="code-block"># 代码分析
+codex analyze
+
+# 生成提交信息
+codex commit
+
+# 代码重构建议
+codex refactor
+
+# 代码质量评估
+codex review</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="env-item">
-                            <strong>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</strong>
-                            <span>禁用非必要网络流量</span>
+                        
+                        <!-- macOS -->
+                        <div class="sub-tab-content" id="codex-macos">
+                            <div class="installation-steps">
+                                <div class="step-container">
+                                    <span class="step-number">1</span>
+                                    <h4 class="step-title">系统要求</h4>
+                                    <div class="step-content">
+                                        <ul>
+                                            <li>macOS 10.15 (Catalina) 或更高版本</li>
+                                            <li>Node.js 18+</li>
+                                            <li>网络连接</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">2</span>
+                                    <h4 class="step-title">安装 CodeX CLI</h4>
+                                    <div class="step-content">
+                                        <p>使用 Homebrew（推荐）：</p>
+                                        <div class="code-block"># 使用 Homebrew 安装
+brew install codex</div>
+                                        
+                                        <p>或者使用 npm：</p>
+                                        <div class="code-block"># 使用 npm 全局安装
+npm install -g @openai/codex-cli</div>
+                                        
+                                        <p>验证安装：</p>
+                                        <div class="code-block"># 验证 CodeX 版本
+codex --version</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">3</span>
+                                    <h4 class="step-title">获取 CodeX API 令牌</h4>
+                                    <div class="step-content">
+                                        <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>：</p>
+                                        <ul>
+                                            <li>点击 <strong>添加令牌</strong></li>
+                                            <li><strong>令牌分组选择：CodeX 专用（务必选择此分组）</strong></li>
+                                            <li>令牌名称随意填写</li>
+                                            <li>复制生成的令牌</li>
+                                        </ul>
+                                        <div class="note">
+                                            <strong>注意：</strong>CodeX 专用令牌与 Claude Code 令牌不同，请务必选择正确的分组！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">4</span>
+                                    <h4 class="step-title">创建配置目录</h4>
+                                    <div class="step-content">
+                                        <p>创建 CodeX 配置目录：</p>
+                                        <div class="code-block"># 创建配置目录
+mkdir -p ~/.codex
+
+# 进入配置目录
+cd ~/.codex</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">5</span>
+                                    <h4 class="step-title">创建配置文件</h4>
+                                    <div class="step-content">
+                                        <h5>创建 config.toml</h5>
+                                        <p>在 <code>~/.codex/</code> 目录下创建 <code>config.toml</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">model_provider = "api4model"
+model = "gpt-5-codex"
+model_reasoning_effort = "high"
+disable_response_storage = true
+
+[model_providers.api4model]
+name = "api4model"
+base_url = "https://one.api4model.com/v1"
+wire_api = "responses"</div>
+                                        
+                                        <p><strong>配置说明：</strong></p>
+                                        <ul>
+                                            <li><code>model_provider</code>: 模型提供商名称</li>
+                                            <li><code>model</code>: 使用的模型（gpt-5-codex）</li>
+                                            <li><code>model_reasoning_effort</code>: 推理强度（high/medium/low）</li>
+                                            <li><code>disable_response_storage</code>: 禁用响应存储</li>
+                                            <li><code>base_url</code>: Api4Model API 服务地址</li>
+                                            <li><code>wire_api</code>: API 响应格式</li>
+                                        </ul>
+                                        
+                                        <h5>创建 auth.json</h5>
+                                        <p>在 <code>~/.codex/</code> 目录下创建 <code>auth.json</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">{
+  "OPENAI_API_KEY": "替换为您的 CodeX 专用令牌"
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>重要：</strong>请将 <code>OPENAI_API_KEY</code> 的值替换为您在控制台获取的 CodeX 专用令牌！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">6</span>
+                                    <h4 class="step-title">设置环境变量（可选）</h4>
+                                    <div class="step-content">
+                                        <p>除了配置文件外，也可以通过环境变量设置 API 密钥：</p>
+                                        <div class="code-block"># 添加 API 密钥到配置文件
+echo 'export OPENAI_API_KEY="your-codex-token"' >> ~/.zshrc
+
+# 重新加载配置
+source ~/.zshrc</div>
+                                        <p>如果使用 bash，则替换 ~/.zshrc 为 ~/.bash_profile</p>
+                                        <div class="note">
+                                            <strong>注意：</strong>API 基础 URL 已在 config.toml 中配置。
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">7</span>
+                                    <h4 class="step-title">开始使用 CodeX</h4>
+                                    <div class="step-content">
+                                        <p>常用 CodeX 命令：</p>
+                                        <div class="code-block"># 代码分析
+codex analyze
+
+# 生成提交信息
+codex commit
+
+# 代码重构建议
+codex refactor
+
+# 代码质量评估
+codex review</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Linux -->
+                        <div class="sub-tab-content" id="codex-linux">
+                            <div class="installation-steps">
+                                <div class="step-container">
+                                    <span class="step-number">1</span>
+                                    <h4 class="step-title">系统要求</h4>
+                                    <div class="step-content">
+                                        <ul>
+                                            <li>Ubuntu 18.04+, CentOS 7+, Debian 9+</li>
+                                            <li>Node.js 18+</li>
+                                            <li>网络连接</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">2</span>
+                                    <h4 class="step-title">安装 CodeX CLI</h4>
+                                    <div class="step-content">
+                                        <p>使用 npm：</p>
+                                        <div class="code-block"># 全局安装 CodeX CLI
+npm install -g @openai/codex-cli</div>
+                                        
+                                        <p>验证安装：</p>
+                                        <div class="code-block"># 验证 CodeX 版本
+codex --version</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">3</span>
+                                    <h4 class="step-title">获取 CodeX API 令牌</h4>
+                                    <div class="step-content">
+                                        <p>访问 <a href="https://www.api4model.com/console/token" target="_blank">Api4Model 控制台</a>：</p>
+                                        <ul>
+                                            <li>点击 <strong>添加令牌</strong></li>
+                                            <li><strong>令牌分组选择：CodeX 专用（务必选择此分组）</strong></li>
+                                            <li>令牌名称随意填写</li>
+                                            <li>复制生成的令牌</li>
+                                        </ul>
+                                        <div class="note">
+                                            <strong>注意：</strong>CodeX 专用令牌与 Claude Code 令牌不同，请务必选择正确的分组！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">4</span>
+                                    <h4 class="step-title">创建配置目录</h4>
+                                    <div class="step-content">
+                                        <p>创建 CodeX 配置目录：</p>
+                                        <div class="code-block"># 创建配置目录
+mkdir -p ~/.codex
+
+# 进入配置目录
+cd ~/.codex</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">5</span>
+                                    <h4 class="step-title">创建配置文件</h4>
+                                    <div class="step-content">
+                                        <h5>创建 config.toml</h5>
+                                        <p>在 <code>~/.codex/</code> 目录下创建 <code>config.toml</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">model_provider = "api4model"
+model = "gpt-5-codex"
+model_reasoning_effort = "high"
+disable_response_storage = true
+
+[model_providers.api4model]
+name = "api4model"
+base_url = "https://one.api4model.com/v1"
+wire_api = "responses"</div>
+                                        
+                                        <p><strong>配置说明：</strong></p>
+                                        <ul>
+                                            <li><code>model_provider</code>: 模型提供商名称</li>
+                                            <li><code>model</code>: 使用的模型（gpt-5-codex）</li>
+                                            <li><code>model_reasoning_effort</code>: 推理强度（high/medium/low）</li>
+                                            <li><code>disable_response_storage</code>: 禁用响应存储</li>
+                                            <li><code>base_url</code>: Api4Model API 服务地址</li>
+                                            <li><code>wire_api</code>: API 响应格式</li>
+                                        </ul>
+                                        
+                                        <h5>创建 auth.json</h5>
+                                        <p>在 <code>~/.codex/</code> 目录下创建 <code>auth.json</code> 文件，填入以下内容：</p>
+                                        <div class="code-block">{
+  "OPENAI_API_KEY": "替换为您的 CodeX 专用令牌"
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>重要：</strong>请将 <code>OPENAI_API_KEY</code> 的值替换为您在控制台获取的 CodeX 专用令牌！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">6</span>
+                                    <h4 class="step-title">设置环境变量（可选）</h4>
+                                    <div class="step-content">
+                                        <p>除了配置文件外，也可以通过环境变量设置 API 密钥：</p>
+                                        <div class="code-block"># 添加 API 密钥到配置文件
+echo 'export OPENAI_API_KEY="your-codex-token"' >> ~/.bashrc
+
+# 重新加载配置
+source ~/.bashrc</div>
+                                        <p>如果使用 zsh，则替换 ~/.bashrc 为 ~/.zshrc</p>
+                                        <div class="note">
+                                            <strong>注意：</strong>API 基础 URL 已在 config.toml 中配置。
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">7</span>
+                                    <h4 class="step-title">开始使用 CodeX</h4>
+                                    <div class="step-content">
+                                        <p>常用 CodeX 命令：</p>
+                                        <div class="code-block">#代码分析
+codex analyze
+
+# 生成提交信息
+codex commit
+
+# 代码重构建议
+codex refactor
+
+# 代码质量评估
+codex review</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="usage-tip">
-                    <div class="tip-icon">💡</div>
-                    <div class="tip-content">
-                        <strong>使用技巧</strong>
-                        <p>推荐使用 settings.json 配置文件方式，更加全面且持久生效，环境变量和配置文件可以并用，环境变量优先级更高。</p>
+                <!-- VSCode 扩展配置 -->
+                <div class="tab-content" id="vscode-config">
+                    <h3 class="install-subtitle">VSCode 扩展配置指南</h3>
+                    
+                    <div class="sub-tabs">
+                        <div class="sub-tab-header">
+                            <button class="sub-tab-btn active" data-subtab="vscode-claude">Claude Code 插件</button>
+                            <button class="sub-tab-btn" data-subtab="vscode-codex">CodeX 插件</button>
+                        </div>
+                        
+                        <!-- Claude Code VSCode 插件配置 -->
+                        <div class="sub-tab-content active" id="vscode-claude">
+                            <div class="installation-steps">
+                                <div class="step-container">
+                                    <span class="step-number">1</span>
+                                    <h4 class="step-title">安装 Claude Code 插件</h4>
+                                    <div class="step-content">
+                                        <p>在 VSCode 扩展市场搜索并安装 "Claude Code" 官方插件。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">2</span>
+                                    <h4 class="step-title">配置方法一：使用 config.json（推荐）</h4>
+                                    <div class="step-content">
+                                        <p>创建 Claude Code 配置文件：</p>
+                                        
+                                        <h5>配置文件位置</h5>
+                                        <ul>
+                                            <li><strong>Windows:</strong> <code>%USERPROFILE%\.claude\config.json</code></li>
+                                            <li><strong>macOS:</strong> <code>~/.claude/config.json</code></li>
+                                            <li><strong>Linux:</strong> <code>~/.claude/config.json</code></li>
+                                        </ul>
+                                        
+                                        <h5>配置文件内容</h5>
+                                        <div class="code-block">{
+  "primaryApiKey": "你的Claude Code专用令牌"
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>重要：</strong>请将 <code>primaryApiKey</code> 的值替换为您在 Api4Model 控制台获取的 Claude Code 专用令牌！
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">3</span>
+                                    <h4 class="step-title">配置方法二：使用 settings.json</h4>
+                                    <div class="step-content">
+                                        <p>打开 VSCode 的 settings.json 文件：</p>
+                                        <ul>
+                                            <li><strong>Windows:</strong> <code>Ctrl+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
+                                            <li><strong>macOS:</strong> <code>Cmd+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
+                                            <li><strong>Linux:</strong> <code>Ctrl+Shift+P</code> → "Preferences: Open Settings (JSON)"</li>
+                                        </ul>
+                                        
+                                        <p>添加以下配置：</p>
+                                        <div class="code-block">{
+  "claude-code.environmentVariables": [
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "value": "你的Claude Code专用令牌"
+    },
+    {
+      "name": "ANTHROPIC_BASE_URL",
+      "value": "https://one.api4model.com"
+    }
+  ]
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>注意：</strong>
+                                            <ul>
+                                                <li>请将 <code>ANTHROPIC_AUTH_TOKEN</code> 的值替换为您的 Claude Code 专用令牌</li>
+                                                <li>配置完成后重启 VSCode 以确保设置生效</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">4</span>
+                                    <h4 class="step-title">验证配置</h4>
+                                    <div class="step-content">
+                                        <p>重启 VSCode 后，打开 Claude Code 插件，应该可以正常使用 Api4Model 服务了。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- CodeX VSCode 插件配置 -->
+                        <div class="sub-tab-content" id="vscode-codex">
+                            <div class="installation-steps">
+                                <div class="step-container">
+                                    <span class="step-number">1</span>
+                                    <h4 class="step-title">CodeX VSCode 插件说明</h4>
+                                    <div class="step-content">
+                                        <p>CodeX 主要作为命令行工具使用。如果您使用了第三方 AI 编程助手插件（如 ChatGPT、Copilot 等），可以通过以下方式配置。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">2</span>
+                                    <h4 class="step-title">通用 AI 插件配置</h4>
+                                    <div class="step-content">
+                                        <p>如果您使用了支持自定义 API 的 VSCode AI 插件，打开 settings.json 并添加：</p>
+                                        
+                                        <div class="code-block">{
+  "chatgpt.apiBase": "https://one.api4model.com/v1",
+  "chatgpt.config": {
+    "preferred_auth_method": "apikey"
+  }
+}</div>
+                                        
+                                        <div class="note">
+                                            <strong>配置说明：</strong>
+                                            <ul>
+                                                <li>这是针对 ChatGPT 相关插件的通用配置示例</li>
+                                                <li>请根据您实际使用的插件文档调整配置项</li>
+                                                <li>使用 CodeX 专用令牌以获得最佳体验</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">3</span>
+                                    <h4 class="step-title">配置 API 令牌</h4>
+                                    <div class="step-content">
+                                        <p>在插件设置中配置您的 API 令牌：</p>
+                                        <ol>
+                                            <li>打开 VSCode 设置（<code>Ctrl+,</code> 或 <code>Cmd+,</code>）</li>
+                                            <li>搜索您安装的 AI 助手插件名称</li>
+                                            <li>找到 API Key 或类似的设置项</li>
+                                            <li>填入您在 Api4Model 控制台获取的 CodeX 专用令牌</li>
+                                            <li>保存并重启 VSCode</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-container">
+                                    <span class="step-number">4</span>
+                                    <h4 class="step-title">推荐使用 CLI</h4>
+                                    <div class="step-content">
+                                        <p>CodeX 的最佳使用方式是通过命令行工具（CLI），功能更完整、更稳定。</p>
+                                        <p>请参考上方的 <a href="#installation">CodeX 安装指南</a> 进行配置。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
-    
 
     <section id="commands" class="commands">
         <div class="container">
