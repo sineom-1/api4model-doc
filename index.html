@@ -948,12 +948,14 @@ codex review</div>
                                         <p>如果您使用了支持 CodeX 的 VSCode AI 插件，打开 settings.json 并添加以下配置：</p>
                                         
                                         <div class="code-block">{
-  "codex.model": "gpt-5-codex",
-  "codex.model_reasoning_effort": "high",
-  "codex.disable_response_storage": true,
-  "codex.wire_api": "responses",
-  "codex.apiBase": "https://one.api4model.com/v1",
-  "codex.apiKey": "你的CodeX专用令牌"
+  "chatgpt.apiBase": "https://one.api4model.com/v1",
+  "chatgpt.config": {
+    "preferred_auth_method": "你的CodeX专用令牌",
+    "model": "gpt-5-codex",
+    "model_reasoning_effort": "high",
+    "disable_response_storage": true,
+    "wire_api": "responses"
+  }
 }</div>
                                         
                                         <div class="note">
