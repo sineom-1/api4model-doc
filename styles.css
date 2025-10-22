@@ -122,6 +122,300 @@ section {
     text-align: center;
 }
 
+/* 套餐概览样式 */
+.pricing-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 套餐选择器 */
+.package-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.package-tab {
+    padding: 12px 24px;
+    border: 2px solid #e5e7eb;
+    background: white;
+    color: #6b7280;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.package-tab:hover {
+    border-color: #4f46e5;
+    color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.package-tab.active {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-color: #4f46e5;
+    color: white;
+}
+
+/* 周期选择器 */
+.period-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.period-btn {
+    padding: 10px 20px;
+    border: 2px solid #e5e7eb;
+    background: white;
+    color: #6b7280;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.period-btn:hover {
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+
+.period-btn.active {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: white;
+}
+
+/* 价格展示卡片 */
+.pricing-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+/* 左侧价格区域 */
+.pricing-left {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.package-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.price-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.currency {
+    font-size: 32px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.price-amount {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.period-label {
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 5px;
+    opacity: 0.9;
+}
+
+.price-note {
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+/* 右侧功能区域 */
+.pricing-right {
+    background: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-right h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 25px;
+}
+
+/* 限制列表 */
+.limits-list {
+    flex: 1;
+    margin-bottom: 30px;
+}
+
+.limit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.limit-item:last-child {
+    border-bottom: none;
+}
+
+.limit-label {
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.limit-value {
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+/* 页脚信息 */
+.pricing-footer {
+    border-top: 2px solid #f3f4f6;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-text {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0;
+}
+
+.trial-link {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.trial-link:hover {
+    color: #7c3aed;
+}
+
+/* 响应式设计 - 套餐概览 */
+@media (max-width: 992px) {
+    .pricing-card {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-left {
+        padding: 40px 30px;
+    }
+
+    .pricing-right {
+        padding: 30px;
+    }
+
+    .package-selector {
+        gap: 8px;
+    }
+
+    .package-tab {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pricing-container {
+        padding: 15px;
+    }
+
+    .package-selector {
+        flex-direction: column;
+    }
+
+    .package-tab {
+        width: 100%;
+        text-align: center;
+    }
+
+    .period-selector {
+        flex-wrap: wrap;
+    }
+
+    .period-btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 80px;
+    }
+
+    .pricing-left {
+        padding: 35px 25px;
+    }
+
+    .package-name {
+        font-size: 20px;
+    }
+
+    .price-amount {
+        font-size: 48px;
+    }
+
+    .currency {
+        font-size: 24px;
+    }
+
+    .period-label {
+        font-size: 16px;
+    }
+
+    .pricing-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .period-selector {
+        flex-direction: column;
+    }
+
+    .period-btn {
+        width: 100%;
+    }
+
+    .limit-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
 @media (max-width: 992px) {
     .main-nav .container {
         height: 68px;

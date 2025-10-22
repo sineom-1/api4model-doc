@@ -435,5 +435,198 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // 套餐价格数据
+    const pricingData = {
+        'gpt-grok-claude': {
+            name: 'GPT+Grok 套餐',
+            prices: {
+                daily: 1.5,
+                weekly: 9,
+                monthly: 38,
+                quarterly: 108,
+                yearly: 399
+            },
+            limits: [
+                { label: '主站 GPT：', value: '40次/小时' },
+                { label: 'Claude 对话：', value: '普号 0.5倍配额' },
+                { label: 'Grok：', value: '20次/小时' },
+                { label: '高级站点：', value: '✅ 支持' }
+            ]
+        },
+        'full-package': {
+            name: '三合一全套餐',
+            prices: {
+                daily: 2.5,
+                weekly: 15,
+                monthly: 58,
+                quarterly: 168,
+                yearly: 599
+            },
+            limits: [
+                { label: '主站 GPT：', value: '40次/小时' },
+                { label: 'Claude Pro：', value: '0.5倍配额' },
+                { label: 'Grok：', value: '20次/小时' },
+                { label: '高级站点：', value: '✅ 支持' },
+                { label: 'AI 聚合站：', value: '✅ 支持' }
+            ]
+        },
+        'gpt-only': {
+            name: 'GPT 专属套餐',
+            prices: {
+                daily: 1,
+                weekly: 6,
+                monthly: 28,
+                quarterly: 78,
+                yearly: 299
+            },
+            limits: [
+                { label: '主站 GPT：', value: '40次/小时' },
+                { label: 'Claude 对话：', value: '❌ 不支持' },
+                { label: 'Grok：', value: '❌ 不支持' }
+            ]
+        },
+        'claude-only': {
+            name: 'Claude 专属套餐',
+            prices: {
+                daily: 1.5,
+                weekly: 9,
+                monthly: 38,
+                quarterly: 108,
+                yearly: 399
+            },
+            limits: [
+                { label: '主站 GPT：', value: '❌ 不支持' },
+                { label: 'Claude Pro：', value: '0.5倍配额' },
+                { label: 'Grok：', value: '❌ 不支持' }
+            ]
+        },
+        'claude-code': {
+            name: 'Claude Code 套餐',
+            prices: {
+                daily: 2,
+                weekly: 12,
+                monthly: 48,
+                quarterly: 138,
+                yearly: 499
+            },
+            limits: [
+                { label: 'Claude Code：', value: '30$/天' },
+                { label: '主站 GPT：', value: '❌ 不支持' },
+                { label: 'Claude 对话：', value: '❌ 不支持' }
+            ]
+        },
+        'claude-code-full': {
+            name: 'Claude Code 全套餐',
+            prices: {
+                daily: 4,
+                weekly: 25,
+                monthly: 98,
+                quarterly: 288,
+                yearly: 999
+            },
+            limits: [
+                { label: 'Claude Code：', value: '30$/天' },
+                { label: '主站 GPT：', value: '40次/小时' },
+                { label: 'Claude Pro：', value: '0.5倍配额' },
+                { label: 'Grok：', value: '20次/小时' },
+                { label: '高级站点：', value: '✅ 支持' }
+            ]
+        },
+        'codex': {
+            name: 'Codex 套餐',
+            prices: {
+                daily: 5,
+                weekly: 30,
+                monthly: 118,
+                quarterly: 338,
+                yearly: 1199
+            },
+            limits: [
+                { label: 'Codex：', value: '90$/天' },
+                { label: '主站 GPT：', value: '❌ 不支持' },
+                { label: 'Claude 对话：', value: '❌ 不支持' },
+                { label: '无限制：', value: '✅ 企业级' }
+            ]
+        }
+    };
+
+    // 周期文本映射
+    const periodLabels = {
+        daily: '/天',
+        weekly: '/周',
+        monthly: '/月',
+        quarterly: '/季',
+        yearly: '/年'
+    };
+
+    // 套餐和周期切换功能
+    const packageTabs = document.querySelectorAll('.package-tab');
+    const periodBtns = document.querySelectorAll('.period-btn');
+    const packageNameEl = document.getElementById('currentPackageName');
+    const priceAmountEl = document.getElementById('currentPrice');
+    const periodLabelEl = document.getElementById('currentPeriod');
+    const limitsContentEl = document.getElementById('limitsContent');
+
+    let currentPackage = 'gpt-grok-claude';
+    let currentPeriod = 'monthly';
+
+    // 更新价格显示
+    function updatePricing() {
+        const data = pricingData[currentPackage];
+        const price = data.prices[currentPeriod];
+        const periodLabel = periodLabels[currentPeriod];
+
+        // 更新套餐名称
+        packageNameEl.textContent = data.name;
+
+        // 更新价格
+        priceAmountEl.textContent = price;
+
+        // 更新周期标签
+        periodLabelEl.textContent = periodLabel;
+
+        // 更新使用限制
+        limitsContentEl.innerHTML = data.limits.map(limit => `
+            <div class="limit-item">
+                <span class="limit-label">${limit.label}</span>
+                <span class="limit-value">${limit.value}</span>
+            </div>
+        `).join('');
+    }
+
+    // 套餐tab切换
+    packageTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // 移除所有激活状态
+            packageTabs.forEach(t => t.classList.remove('active'));
+
+            // 添加当前激活状态
+            this.classList.add('active');
+
+            // 更新当前套餐
+            currentPackage = this.getAttribute('data-package');
+
+            // 更新价格显示
+            updatePricing();
+        });
+    });
+
+    // 周期按钮切换
+    periodBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // 移除所有激活状态
+            periodBtns.forEach(b => b.classList.remove('active'));
+
+            // 添加当前激活状态
+            this.classList.add('active');
+
+            // 更新当前周期
+            currentPeriod = this.getAttribute('data-period');
+
+            // 更新价格显示
+            updatePricing();
+        });
+    });
+
     console.log('XYAI VIP 会员体系说明页面已加载完成');
 });
