@@ -3,47 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安装指南 - Api4Model</title>
-    <meta name="description" content="完整的 Claude Code 与 CodeX 安装配置教程，涵盖 CLI、VSCode 插件与多平台部署步骤，帮助团队快速上线 AI 编程工具。">
-    <meta name="keywords" content="Api4Model 安装指南,Claude Code 安装,CodeX 安装,VSCode 配置,AI 编程部署">
-    <link rel="canonical" href="https://www.doc.api4model.com/installation.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://www.doc.api4model.com/installation.html">
-    <meta property="og:type" content="article">
+    <title>Api4Model - Claude Code & CodeX 提供商</title>
+    <meta name="description" content="Api4Model 提供 Claude Code 与 CodeX API 接入和部署指南，结合命令参考与常见问题，帮助开发团队稳定、高效地使用 AI 编程工具。">
+    <meta name="keywords" content="Api4Model,Claude Code,CodeX,AI 编程,API 服务,部署指南,命令参考">
+    <link rel="canonical" href="https://www.doc.api4model.com/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.doc.api4model.com/">
+    <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:site_name" content="Api4Model">
-    <meta property="og:title" content="Api4Model 安装指南">
-    <meta property="og:description" content="按照平台分步完成 Claude Code 与 CodeX 的安装、配置与验证，快速接入 Api4Model 服务。">
-    <meta property="og:url" content="https://www.doc.api4model.com/installation.html">
+    <meta property="og:title" content="Api4Model - Claude Code & CodeX 提供商">
+    <meta property="og:description" content="Api4Model 提供 Claude Code 与 CodeX API 接入和部署指南，结合命令参考与常见问题，帮助开发团队稳定、高效地使用 AI 编程工具。">
+    <meta property="og:url" content="https://www.doc.api4model.com/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Api4Model 安装指南">
-    <meta name="twitter:description" content="分步图文讲解 Claude Code 与 CodeX 的安装与配置，支持 Windows、macOS、Linux 及 VSCode 插件。">
+    <meta name="twitter:title" content="Api4Model - Claude Code & CodeX 提供商">
+    <meta name="twitter:description" content="Api4Model 为 Claude Code 与 CodeX 用户提供稳定的 API 服务、安装部署指南及常见问题解答。">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "TechArticle",
-            "name": "Api4Model 安装指南",
-            "headline": "Api4Model 安装指南",
-            "description": "分步骤完成 Claude Code 与 CodeX 的安装、配置与验证流程。",
-            "inLanguage": "zh-CN",
-            "url": "https://www.doc.api4model.com/installation.html"
+            "@type": "WebSite",
+            "name": "Api4Model",
+            "url": "https://www.doc.api4model.com/",
+            "description": "Api4Model 提供 Claude Code 与 CodeX API 接入和部署指南，帮助开发团队稳定使用 AI 编程工具。",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Api4Model",
+                "url": "https://www.api4model.com/"
+            }
         }
     </script>
-    <style>
-        .page-intro {
-            padding: 5rem 0 3rem;
-            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
-        }
-        .page-intro .section-title {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-        }
-        .page-intro .section-description {
-            max-width: 720px;
-            margin: 0;
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -53,11 +42,9 @@
                     <a href="index.html">Api4Model</a>
                 </div>
                 <ul class="nav-links">
-                    <li><a href="index.html#why-choose">产品优势</a></li>
-                    <li><a href="installation.html" class="active">安装指南</a></li>
-                    <li><a href="packages.html">套餐配置</a></li>
-                    <li><a href="commands.html">命令参考</a></li>
-                    <li><a href="faq.html">常见问题</a></li>
+                    <li><a href="#installation">安装指南</a></li>
+                    <li><a href="#commands">命令参考</a></li>
+                    <li><a href="#faq">常见问题</a></li>
                     <li><button class="nav-contact-btn" id="navContactBtn">联系我们</button></li>
                     <li class="cta-button"><a href="https://www.api4model.com/console/topup" target="_blank">立即购买</a></li>
                 </ul>
@@ -68,17 +55,248 @@
         </nav>
     </header>
 
-    <main>
-        <section class="page-intro">
-            <div class="container">
-                <h1 class="section-title">安装指南</h1>
-                <p class="section-description">根据操作系统、工具链与 IDE 插件分步讲解，帮助您快速完成 Claude Code 与 CodeX 的安装、配置与验证。</p>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Api4Model</h1>
+                <h2>Claude Code & CodeX 提供商</h2>
+                <p class="tagline">按量计费，更好的稳定性，专为 Claude Code 和 CodeX 用户提供的高质量 API 服务。</p>
+                <p class="subtitle">让 AI 编程更高效，让开发更简单</p>
+                <div class="cta-buttons">
+                    <a href="https://www.api4model.com/console/topup" target="_blank" class="btn btn-primary">立即购买</a>
+                    <button class="btn btn-contact" id="contactBtn">联系我们</button>
+                    <a href="https://www.api4model.com/console/token" target="_blank" class="btn btn-secondary">获取 API Key</a>
+                    <a href="#installation" class="btn btn-outline">查看安装指南</a>
+                </div>
             </div>
-        </section>
+        </div>
+    </section>
+
+    <!--<section id="bundles" class="bundles">-->
+    <!--    <div class="container">-->
+    <!--        <h2 class="section-title">额度包优惠</h2>-->
+    <!--        <p class="section-description">多种套餐选择，充值越多优惠越大</p>-->
+
+    <!--        <div class="bundle-card">-->
+    <!--            <div class="bundle-header">-->
+    <!--                <span class="bundle-icon">🎁</span>-->
+    <!--                <span>额度包优惠档位</span>-->
+    <!--            </div>-->
+
+    <!--            <table class="bundle-table">-->
+    <!--                <thead>-->
+    <!--                    <tr>-->
+    <!--                        <th>档位</th>-->
+    <!--                        <th>充值</th>-->
+    <!--                        <th>到账</th>-->
+    <!--                        <th>折扣</th>-->
+    <!--                    </tr>-->
+    <!--                </thead>-->
+    <!--                <tbody>-->
+    <!--                    <tr>-->
+    <!--                        <td>体验</td>-->
+    <!--                        <td>50</td>-->
+    <!--                        <td class="to">55</td>-->
+    <!--                        <td class="discount">90.9%</td>-->
+    <!--                    </tr>-->
+    <!--                    <tr>-->
+    <!--                        <td>轻享</td>-->
+    <!--                        <td>90</td>-->
+    <!--                        <td class="to">105</td>-->
+    <!--                        <td class="discount">85.7%</td>-->
+    <!--                    </tr>-->
+    <!--                    <tr>-->
+    <!--                        <td>进阶</td>-->
+    <!--                        <td>180</td>-->
+    <!--                        <td class="to">220</td>-->
+    <!--                        <td class="discount">81.8%</td>-->
+    <!--                    </tr>-->
+    <!--                    <tr class="recommended">-->
+    <!--                        <td>高阶 ⭐</td>-->
+    <!--                        <td>380</td>-->
+    <!--                        <td class="to">475</td>-->
+    <!--                        <td class="discount">80.0%</td>-->
+    <!--                    </tr>-->
+                        
+    <!--                </tbody>-->
+    <!--            </table>-->
+
+    <!--            <div class="bundle-notes">-->
+    <!--                <p>说明：折扣 = 充值 / 到账；充值到账后与“动态计费”同时生效。</p>-->
+    <!--                <p><strong>备注：</strong>额度包暂时只支持联系微信客服进行购买，或在官网充值对应额度后联系微信客服获取赠送额度；我们会尽快上线自助购买功能。</p>-->
+    <!--            </div>-->
+
+    <!--            <div class="contact-actions">-->
+    <!--                <a class="contact-btn wechat" href="weixin://dl/chat?SS991472" data-wechat-id="SS991472" rel="noopener">-->
+    <!--                    <i class="fab fa-weixin"></i>-->
+    <!--                    <span>微信客服：SS991472</span>-->
+    <!--                </a>-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </div>-->
+    <!--</section>-->
+
+
+    <section class="what-is">
+        <div class="container">
+            <h2 class="section-title">什么是 Claude Code & CodeX？</h2>
+            <p class="section-description">现代开发者的 AI 编程助手，两款强大工具让代码开发变得简单高效</p>
+            
+            <div class="product-comparison">
+                <div class="product-card">
+                    <div class="product-icon">🔧</div>
+                    <h3>Claude Code</h3>
+                    <p class="product-subtitle">Anthropic 官方 CLI 工具</p>
+                    <ul class="product-features">
+                        <li>✨ 智能交互式编程体验 - 边聊边写代码，所见即所得</li>
+                        <li>🔍 AI 驱动代码审查 - 自动发现潜在问题和优化建议</li>
+                        <li>🛠️ 无缝 IDE 集成 - 支持 VS Code、Terminal 等开发环境</li>
+                        <li>📚 智能文档生成 - 自动创建 README、API 文档和注释</li>
+                        <li>🚀 快速原型开发 - 从想法到可运行代码只需几分钟</li>
+                    </ul>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">🚀</div>
+                    <h3>CodeX</h3>
+                    <p class="product-subtitle">OpenAI 强化代码助手</p>
+                    <ul class="product-features">
+                        <li>⚡ GPT-5 超强推理 - 理解复杂业务逻辑，生成高质量代码</li>
+                        <li>🎯 深度代码重构 - 智能优化架构，提升代码质量和性能</li>
+                        <li>🔄 AI 提交信息生成 - 自动分析变更，生成规范的 Git 提交</li>
+                        <li>📊 全方位质量分析 - 代码复杂度、安全性、性能评估</li>
+                        <li>🧠 企业级智能编程 - 适合大型项目和团队协作开发</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="comparison">
+                <h3>实际开发体验对比</h3>
+                <div class="comparison-container">
+                    <div class="comparison-column claude-code">
+                        <h4>使用 Claude Code</h4>
+                        <ul>
+                            <li>⚡ 描述需求: 30 秒</li>
+                            <li>⚡ AI 生成代码: 5 秒</li>
+                            <li>⚡ 交互式调试: 2 分钟</li>
+                            <li>⚡ 部署测试: 30 秒</li>
+                        </ul>
+                        <div class="total-time">总耗时: 3 分钟</div>
+                        <div class="efficiency">效率提升 50倍</div>
+                    </div>
+                    <div class="comparison-column traditional">
+                        <h4>传统开发方式</h4>
+                        <ul>
+                            <li>🕐 研究文档: 30 分钟</li>
+                            <li>🕑 编写后端 API: 45 分钟</li>
+                            <li>🕒 开发前端组件: 60 分钟</li>
+                            <li>🕓 调试集成: 30 分钟</li>
+                        </ul>
+                        <div class="total-time">总耗时: 2.5 小时</div>
+                    </div>
+                    <div class="comparison-column codex">
+                        <h4>使用 CodeX</h4>
+                        <ul>
+                            <li>🧠 深度需求分析: 1 分钟</li>
+                            <li>🚀 企业级代码生成: 10 秒</li>
+                            <li>🔄 智能重构优化: 1 分钟</li>
+                            <li>📊 质量分析报告: 30 秒</li>
+                        </ul>
+                        <div class="total-time">总耗时: 3 分钟</div>
+                        <div class="efficiency">效率提升 50倍 + 企业级质量</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <h3>主要功能</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h4>智能代码生成</h4>
+                        <p>快速生成高质量代码</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>代码分析</h4>
+                        <p>深度理解和分析代码结构</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h4>调试助手</h4>
+                        <p>智能发现和修复代码问题</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h4>文档生成</h4>
+                        <p>自动生成代码文档</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>命令行集成</h4>
+                        <p>无缝集成到开发流程</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-requirements">
+                <h3>支持平台与系统要求</h3>
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h4>Windows</h4>
+                        <ul>
+                            <li>Windows 10 或 Windows 11</li>
+                            <li>Node.js 18+</li>
+                            <li>网络连接</li>
+                        </ul>
+                    </div>
+                    <div class="requirement-card">
+                        <h4>macOS</h4>
+                        <ul>
+                            <li>macOS 10.15 (Catalina) 或更高版本</li>
+                            <li>Node.js 18+</li>
+                            <li>网络连接</li>
+                        </ul>
+                    </div>
+                    <div class="requirement-card">
+                        <h4>Linux</h4>
+                        <ul>
+                            <li>Ubuntu 18.04+, CentOS 7+, Debian 9+</li>
+                            <li>Node.js 18+</li>
+                            <li>网络连接</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose" class="why-choose">
+        <div class="container">
+            <h2 class="section-title">为什么选择 Api4Model？</h2>
+            <p class="section-description">专门为 Claude Code 用户优化的 API 服务</p>
+            
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <h3>价格优势</h3>
+                    <p>比官方更具性价比的定价策略，让您以更低成本享受高质量服务</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>高稳定性</h3>
+                    <p>99.9% 可用性保证，多节点部署确保服务稳定运行</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>简单配置</h3>
+                    <p>只需修改 settings.json 配置文件，即可运行</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
     <section id="installation" class="installation">
-         <div class="container">
-             <h2 class="section-title">📦 安装指南</h2>
+        <div class="container">
+            <h2 class="section-title">📦 安装指南</h2>
             <p class="section-description">详细的 Claude Code 和 CodeX 安装配置指南</p>
             
             <div class="tabs">
@@ -204,7 +422,7 @@ nano ~/.claude/settings.json</div>
                             <p>配置完成后，在任意项目目录运行 <code>claude</code> 命令即可开始编程。首次启动需要选择主题、确认安全须知等，按回车使用默认配置即可。</p>
                     </div>
                 </div>
-             </div>
+            </div>
 
 
                 <!-- CodeX 安装 -->
@@ -216,7 +434,7 @@ nano ~/.claude/settings.json</div>
                             <button class="sub-tab-btn active" data-subtab="codex-windows">Windows</button>
                             <button class="sub-tab-btn" data-subtab="codex-macos">macOS</button>
                             <button class="sub-tab-btn" data-subtab="codex-linux">Linux</button>
-         </div>
+        </div>
                         
                         <!-- Windows -->
                         <div class="sub-tab-content active" id="codex-windows">
@@ -803,11 +1021,346 @@ codex review</div>
                         </div>
                     </div>
                 </div>
-             </div>
-         </div>
-     </section>
-    </main>
+            </div>
+        </div>
+    </section>
 
+    <section id="commands" class="commands">
+        <div class="container">
+            <h2 class="section-title">命令参考</h2>
+            <p class="section-description">Claude Code 命令详解，助您高效使用 AI 编程助手</p>
+            
+            <div class="command-category">
+                <h3 class="category-title">基础命令</h3>
+                <p class="category-description">Claude Code 的核心命令，用于基础交互和操作</p>
+                
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="command-name">/help</td>
+                            <td>显示可用命令列表和简短描述</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/clear</td>
+                            <td>清除当前会话历史记录</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/exit</td>
+                            <td>退出 Claude Code</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/model</td>
+                            <td>选择或更改 AI 模型</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/status</td>
+                            <td>查看账户和系统状态</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/update</td>
+                            <td>检查并更新到最新版本</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="command-category">
+                <h3 class="category-title">文件操作命令</h3>
+                <p class="category-description">用于处理文件和代码的命令</p>
+                
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="command-name">/edit</td>
+                            <td>打开文件进行编辑</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/file</td>
+                            <td>查看或创建文件</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/diff</td>
+                            <td>查看文件变更</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/ls</td>
+                            <td>列出目录内容</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/cd</td>
+                            <td>更改当前工作目录</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/grep</td>
+                            <td>在文件中搜索文本</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="command-category">
+                <h3 class="category-title">Git 命令</h3>
+                <p class="category-description">与 Git 版本控制相关的命令</p>
+                
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="command-name">/commit</td>
+                            <td>创建 Git 提交</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/branch</td>
+                            <td>创建或切换 Git 分支</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/pr</td>
+                            <td>创建拉取请求</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/pr_comments</td>
+                            <td>查看拉取请求评论</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="command-category">
+                <h3 class="category-title">高级命令</h3>
+                <p class="category-description">增强功能和特殊用途的命令</p>
+                
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="command-name">/browse</td>
+                            <td>浏览网页获取信息</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/ide</td>
+                            <td>连接到 IDE</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/login</td>
+                            <td>登录到您的 Anthropic 账户</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/logout</td>
+                            <td>从您的 Anthropic 账户登出</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/memory</td>
+                            <td>编辑 CLAUDE.md 内存文件</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/permissions</td>
+                            <td>查看或更新权限</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/review</td>
+                            <td>请求代码审查</td>
+                        </tr>
+                        <tr>
+                            <td class="command-name">/vim</td>
+                            <td>进入 vim 模式，在插入和命令模式之间切换</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="example-section">
+                <h3 class="example-title">实战场景示例</h3>
+                
+                <div class="example-card">
+                    <h4>基础代码生成</h4>
+                    <p>启动交互模式并生成代码：</p>
+                    <div class="command-example">
+                        # 启动交互模式
+                        claude
+                        
+                        # 在交互模式中输入需求
+                        > 请帮我写一个 Python 函数，用于计算斐波那契数列
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>代码审查和修复</h4>
+                    <p>使用 Claude Code 进行代码审查和修复：</p>
+                    <div class="command-example">
+                        # 一次性任务：修复构建错误
+                        claude "fix the build error"
+                        
+                        # 代码审查
+                        claude -p "review this code for potential bugs and improvements"
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>自动化 Git 操作</h4>
+                    <p>使用 Claude Code 自动处理 Git 操作：</p>
+                    <div class="command-example">
+                        # 自动创建提交
+                        claude commit
+                        
+                        # 自动翻译并提交 PR
+                        claude -p "If there are new text strings, translate them into French and raise a PR for @lang-fr-team to review"
+                    </div>
+                </div>
+            </div>
+            
+            <p class="view-more"><a href="commands.html">查看更多高级功能和配置 →</a></p>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title">常见问题</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">⚠️ Invalid API Key · Please run /login 怎么解决？</div>
+                    <div class="accordion-content">
+                        <p>这表明 Claude Code 没有检测到环境变量，不要使用 /login 命令，只需参考上面的安装配置部分设置环境变量或 settings.json 文件即可。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔴 显示 `offline` 是什么原因？</div>
+                    <div class="accordion-content">
+                        <p>Claude Code 会通过检查是否能连接到 Google 来判断网络状态，显示 `offline` 并不影响正常使用，只是表明无法访问 Google（可能是网络环境限制）。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">📋 为什么浏览网页的 Fetch 会失败？</div>
+                    <div class="accordion-content">
+                        <p>这是因为 Claude Code 在访问页面前需要调用 Claude 官方服务来询问是否可以访问，建议确保网络连接，必要时使用国际网络环境。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔵 如何退出 Claude Code？</div>
+                    <div class="accordion-content">
+                        <p>按两次 <code>Ctrl+C</code> 或者按两次 <code>Ctrl+D</code> 即可退出。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔄 如何更新 Claude Code？</div>
+                    <div class="accordion-content">
+                        <p>一行命令搞定：<code>claude update</code></p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">⚠️ 出现 529、549 报错怎么解决？</div>
+                    <div class="accordion-content">
+                        <p>这是上游服务器负载过高的临时错误，建议：</p>
+                        <ul>
+                            <li>稍等/分钟后重试</li>
+                            <li>尝试切换到 Sonnet 模型（使用 <code>/model</code> 命令）</li>
+                            <li>如持续出现可联系技术支持</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔴 API Error: Cannot read properties of undefined (reading 'filter') 报错？</div>
+                    <div class="accordion-content">
+                        <p>这是网络连接不稳定导致的临时错误，建议：</p>
+                        <ul>
+                            <li>检查网络连接是否正常</li>
+                            <li>重新启动 Claude Code</li>
+                            <li>如问题持续，可尝试技术支持热线</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">💭 推荐使用哪个模型？</div>
+                    <div class="accordion-content">
+                        <p>推荐使用 <strong>Sonnet 模型</strong>：</p>
+                        <ul>
+                            <li>性价比最高：比 Opus 便宜约 5 倍</li>
+                            <li>性能优秀：智能程度与 Opus 基本相同</li>
+                            <li>切换方法：在 Claude Code 中输入 <code>/model</code> 命令选择</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔧 CodeX 配置文件找不到怎么办？</div>
+                    <div class="accordion-content">
+                        <p>确保在正确的位置创建 .codex 文件夹：</p>
+                        <ul>
+                            <li><strong>Windows:</strong> <code>%USERPROFILE%\.codex\</code></li>
+                            <li><strong>macOS/Linux:</strong> <code>~/.codex/</code></li>
+                        </ul>
+                        <p>文件夹需要手动创建，确保包含 <code>config.toml</code> 和 <code>auth.json</code> 两个文件。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔑 CodeX 显示 "No API key found" 错误？</div>
+                    <div class="accordion-content">
+                        <p>这表示环境变量或配置文件中的 API 密钥未正确设置：</p>
+                        <ul>
+                            <li>检查 <code>auth.json</code> 中的 <code>OPENAI_API_KEY</code> 是否正确</li>
+                            <li>确认环境变量已设置并重启终端</li>
+                            <li><strong>务必使用 CodeX 专用分组令牌，不是普通令牌</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">🔀 Claude Code 和 CodeX 有什么区别？</div>
+                    <div class="accordion-content">
+                        <p><strong>Claude Code:</strong> Anthropic 官方 CLI 工具，使用 Claude 模型，适合交互式编程</p>
+                        <p><strong>CodeX:</strong> OpenAI 代码助手，使用 GPT-5 模型，推理能力更强，擅长代码重构和提交信息生成</p>
+                        <p>两者可以同时使用，互为补充。</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">📝 CodeX 如何生成更好的提交信息？</div>
+                    <div class="accordion-content">
+                        <p>CodeX 的 <code>codex commit</code> 命令会：</p>
+                        <ul>
+                            <li>自动分析代码变更</li>
+                            <li>理解变更的意图和影响</li>
+                            <li>生成符合 Conventional Commits 规范的提交信息</li>
+                            <li>建议合适的提交类型（feat/fix/docs 等）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="view-more"><a href="faq.html">查看更多常见问题 →</a></p>
+        </div>
+    </section>
+
+    <section id="cta" class="cta">
+        <div class="container">
+            <h2>准备开始了吗？</h2>
+            <p>立即体验更优质的 Claude Code & CodeX 服务</p>
+            <div class="cta-buttons">
+                <a href="https://www.api4model.com/console/token" target="_blank" class="btn btn-primary">获取 API Key</a>
+                <a href="#installation" class="btn btn-secondary">查看安装指南</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 微信联系方式弹窗 -->
     <div class="modal-overlay" id="contactModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -852,4 +1405,4 @@ codex review</div>
 
     <script src="js/script.js"></script>
 </body>
-</html>
+</html> 

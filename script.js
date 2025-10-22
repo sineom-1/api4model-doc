@@ -1,0 +1,439 @@
+// 页面加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 内容区域切换功能
+    const navItems = document.querySelectorAll('.nav-item');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetSection = this.getAttribute('data-section');
+
+            // 移除所有导航项的 active 状态
+            navItems.forEach(nav => nav.classList.remove('active'));
+
+            // 添加当前导航项的 active 状态
+            this.classList.add('active');
+
+            // 隐藏所有内容区域
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 显示目标内容区域
+            const targetContent = document.querySelector(`[data-section-id="${targetSection}"]`);
+            if (targetContent) {
+                targetContent.classList.add('active');
+
+                // 平滑滚动到页面顶部
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+
+            // 关闭移动端菜单
+            if (navLinks && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                if (mobileMenu) {
+                    mobileMenu.classList.remove('active');
+                }
+            }
+        });
+    });
+
+    // 移动端菜单切换
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+    }
+
+    // 表格横向滚动提示
+    const tableContainer = document.querySelector('.table-container');
+    if (tableContainer) {
+        // 添加滚动提示
+        const scrollHint = document.createElement('div');
+        scrollHint.className = 'scroll-hint';
+        scrollHint.innerHTML = '← 左右滑动查看更多 →';
+        scrollHint.style.cssText = `
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            padding: 10px;
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            display: none;
+        `;
+        
+        // 检测是否需要滚动
+        function checkScrollNeeded() {
+            if (tableContainer.scrollWidth > tableContainer.clientWidth) {
+                scrollHint.style.display = 'block';
+            } else {
+                scrollHint.style.display = 'none';
+            }
+        }
+        
+        checkScrollNeeded();
+        window.addEventListener('resize', checkScrollNeeded);
+        
+        // 滚动时隐藏提示
+        tableContainer.addEventListener('scroll', function() {
+            scrollHint.style.display = 'none';
+        });
+        
+        tableContainer.appendChild(scrollHint);
+    }
+    
+    // 卡片悬停效果增强
+    const guideCards = document.querySelectorAll('.guide-card');
+    guideCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // FAQ 展开/收起功能
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('h3');
+        const answer = item.querySelector('p, ul');
+        
+        if (question && answer) {
+            // 添加点击事件
+            question.style.cursor = 'pointer';
+            question.style.userSelect = 'none';
+            
+            // 添加展开/收起图标
+            const icon = document.createElement('span');
+            icon.innerHTML = '▼';
+            icon.style.cssText = `
+                float: right;
+                transition: transform 0.3s ease;
+                color: #6b7280;
+            `;
+            question.appendChild(icon);
+            
+            // 初始状态：收起
+            answer.style.maxHeight = '0';
+            answer.style.overflow = 'hidden';
+            answer.style.transition = 'max-height 0.3s ease';
+            
+            question.addEventListener('click', function() {
+                const isExpanded = answer.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    answer.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        }
+    });
+    
+    // 滚动时导航栏阴影效果
+    const navbar = document.querySelector('.main-nav');
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    }
+    
+    // 按钮点击波纹效果
+    const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .btn-view-price, .btn-login, .btn-register');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                pointer-events: none;
+            `;
+            
+            this.style.position = 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+    
+    // 添加波纹动画CSS
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            z-index: 1000;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // 懒加载图片（如果有的话）
+    const images = document.querySelectorAll('img[data-src]');
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+    
+    images.forEach(img => imageObserver.observe(img));
+    
+    // 返回顶部按钮
+    const backToTop = document.createElement('button');
+    backToTop.innerHTML = '↑';
+    backToTop.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #2563eb;
+        color: white;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        display: none;
+    `;
+    
+    document.body.appendChild(backToTop);
+    
+    // 显示/隐藏返回顶部按钮
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTop.style.display = 'block';
+        } else {
+            backToTop.style.display = 'none';
+        }
+    });
+    
+    // 返回顶部功能
+    backToTop.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // 悬停效果
+    backToTop.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1)';
+        this.style.background = '#1d4ed8';
+    });
+    
+    backToTop.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+        this.style.background = '#2563eb';
+    });
+    
+    // 页面加载动画
+    const cards = document.querySelectorAll('.guide-card, .rate-limit-card, .faq-item');
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        cardObserver.observe(card);
+    });
+    
+    // 键盘导航支持
+    document.addEventListener('keydown', function(e) {
+        // ESC键关闭移动端菜单
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+        
+        // 空格键或回车键激活焦点元素
+        if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.tagName === 'A') {
+            e.preventDefault();
+            document.activeElement.click();
+        }
+    });
+    
+    // 表单验证（如果有表单的话）
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 这里可以添加表单验证逻辑
+            console.log('表单提交');
+        });
+    });
+    
+    // 复制链接功能
+    const copyButtons = document.querySelectorAll('[data-copy]');
+    copyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const text = this.dataset.copy;
+            navigator.clipboard.writeText(text).then(() => {
+                // 显示复制成功提示
+                const originalText = this.textContent;
+                this.textContent = '已复制!';
+                this.style.background = '#059669';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+    });
+    
+    // 主题切换功能（如果需要的话）
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+        });
+        
+        // 加载保存的主题
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    }
+
+    // 配置指南标签页切换功能
+    const guideTabBtns = document.querySelectorAll('.guide-tab-btn');
+    const guideTabContents = document.querySelectorAll('.guide-tab-content');
+
+    guideTabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-guide-tab');
+
+            // 移除所有激活状态
+            guideTabBtns.forEach(b => b.classList.remove('active'));
+            guideTabContents.forEach(c => c.classList.remove('active'));
+
+            // 添加当前激活状态
+            this.classList.add('active');
+            const targetContent = document.getElementById(targetTab);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        });
+    });
+
+    // 平台标签页切换功能
+    const platformTabBtns = document.querySelectorAll('.platform-tab-btn');
+
+    platformTabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetPlatform = this.getAttribute('data-platform');
+            const parentStep = this.closest('.config-step');
+
+            if (parentStep) {
+                // 移除当前步骤内所有平台按钮的激活状态
+                const stepPlatformBtns = parentStep.querySelectorAll('.platform-tab-btn');
+                const stepPlatformContents = parentStep.querySelectorAll('.platform-content');
+
+                stepPlatformBtns.forEach(b => b.classList.remove('active'));
+                stepPlatformContents.forEach(c => c.classList.remove('active'));
+
+                // 添加当前激活状态
+                this.classList.add('active');
+                const targetContent = parentStep.querySelector(`[data-platform-content="${targetPlatform}"]`);
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                }
+            }
+        });
+    });
+
+    console.log('XYAI VIP 会员体系说明页面已加载完成');
+});
