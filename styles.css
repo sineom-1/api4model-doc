@@ -10,6 +10,9 @@ body {
     line-height: 1.6;
     color: #333;
     background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* 导航栏样式 */
@@ -132,34 +135,36 @@ section {
 /* 套餐选择器 */
 .package-selector {
     display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
 }
 
 .package-tab {
     padding: 12px 24px;
-    border: 2px solid #e5e7eb;
-    background: white;
-    color: #6b7280;
+    border: 2px solid transparent;
+    background: rgba(0, 0, 0, 0.05);
+    color: #4b5563;
     font-weight: 600;
     cursor: pointer;
     border-radius: 12px;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     font-size: 14px;
+    white-space: nowrap;
 }
 
 .package-tab:hover {
-    border-color: #4f46e5;
+    background: rgba(79, 70, 229, 0.1);
     color: #4f46e5;
-    transform: translateY(-2px);
 }
 
 .package-tab.active {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    background: #4f46e5;
     border-color: #4f46e5;
     color: white;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
 }
 
 /* 周期选择器 */
@@ -168,22 +173,24 @@ section {
     gap: 12px;
     margin-bottom: 40px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .period-btn {
-    padding: 10px 20px;
-    border: 2px solid #e5e7eb;
-    background: white;
-    color: #6b7280;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    background: rgba(0, 0, 0, 0.05);
+    color: #4b5563;
     font-weight: 600;
     cursor: pointer;
-    border-radius: 10px;
-    transition: all 0.3s ease;
+    border-radius: 12px;
+    transition: all 0.25s ease;
     font-size: 14px;
+    min-width: 80px;
 }
 
 .period-btn:hover {
-    border-color: #4f46e5;
+    background: rgba(79, 70, 229, 0.1);
     color: #4f46e5;
 }
 
@@ -191,6 +198,7 @@ section {
     background: #4f46e5;
     border-color: #4f46e5;
     color: white;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
 }
 
 /* 价格展示卡片 */
@@ -306,6 +314,13 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+}
+
+.pricing-footer-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .brand-text {
@@ -324,6 +339,23 @@ section {
 
 .trial-link:hover {
     color: #7c3aed;
+}
+
+.buy-now-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.buy-now-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
 }
 
 /* 响应式设计 - 套餐概览 */
@@ -948,7 +980,7 @@ section {
     background: #1f2937;
     color: white;
     padding: 40px 0;
-    margin-top: 60px;
+    margin-top: auto;
 }
 
 .footer-content {
