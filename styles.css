@@ -134,12 +134,15 @@ section {
 
 /* 套餐选择器 */
 .package-selector {
-    display: flex;
+    display: inline-flex;
     gap: 12px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
+    margin: 0 auto 24px;
+    padding: 8px 12px;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.05);
 }
 
 .package-tab {
@@ -388,12 +391,10 @@ section {
     }
 
     .package-selector {
-        flex-direction: column;
-    }
-
-    .package-tab {
+        display: flex;
+        flex-wrap: wrap;
         width: 100%;
-        text-align: center;
+        justify-content: center;
     }
 
     .period-selector {
