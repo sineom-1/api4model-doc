@@ -440,11 +440,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'gpt-grok-claude': {
             name: 'GPT+Grok 套餐',
             prices: {
-                daily: 1.5,
-                weekly: 9,
-                monthly: 38,
-                quarterly: 108,
-                yearly: 399
+                daily: 6.99,
+                weekly: 35.99,
+                monthly: 59.99,
+                quarterly: 159.99,
+                yearly: 529.99
             },
             limits: [
                 { label: '主站 GPT：', value: '40次/小时' },
@@ -456,11 +456,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'full-package': {
             name: '三合一全套餐',
             prices: {
-                daily: 2.5,
-                weekly: 15,
-                monthly: 58,
-                quarterly: 168,
-                yearly: 599
+                daily: 8.99,
+                weekly: 59.99,
+                monthly: 89.99,
+                quarterly: 239.99,
+                yearly: 799.99
             },
             limits: [
                 { label: '主站 GPT：', value: '40次/小时' },
@@ -473,11 +473,10 @@ document.addEventListener('DOMContentLoaded', function() {
         'gpt-only': {
             name: 'GPT 专属套餐',
             prices: {
-                daily: 1,
-                weekly: 6,
-                monthly: 28,
-                quarterly: 78,
-                yearly: 299
+                daily: 4.99,
+                monthly: 49.99,
+                quarterly: 139.99,
+                yearly: 429.99
             },
             limits: [
                 { label: '主站 GPT：', value: '40次/小时' },
@@ -488,11 +487,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'claude-only': {
             name: 'Claude 专属套餐',
             prices: {
-                daily: 1.5,
-                weekly: 9,
-                monthly: 38,
-                quarterly: 108,
-                yearly: 399
+                daily: 7.99,
+                weekly: 39.99,
+                monthly: 64.99,
+                quarterly: 159.99,
+                yearly: 599.99
             },
             limits: [
                 { label: '主站 GPT：', value: '❌ 不支持' },
@@ -503,8 +502,8 @@ document.addEventListener('DOMContentLoaded', function() {
         'claude-code': {
             name: 'Claude Code 套餐',
             prices: {
-                daily: 2,
-                monthly: 48
+                daily: 16.99,
+                monthly: 159.99
             },
             limits: [
                 { label: 'Claude Code：', value: '30$/天' },
@@ -515,11 +514,7 @@ document.addEventListener('DOMContentLoaded', function() {
         'claude-code-full': {
             name: 'Claude Code 全套餐',
             prices: {
-                daily: 4,
-                weekly: 25,
-                monthly: 98,
-                quarterly: 288,
-                yearly: 999
+                monthly: 169.99
             },
             limits: [
                 { label: 'Claude Code：', value: '30$/天' },
@@ -532,8 +527,8 @@ document.addEventListener('DOMContentLoaded', function() {
         'codex': {
             name: 'Codex 套餐',
             prices: {
-                monthly: 15,  // 月卡：15刀/月
-                daily: 90     // 天卡：90刀/天
+                daily: 6.99,
+                monthly: 69
             },
             limits: [
                 { label: 'Codex：', value: '90$/天' },
