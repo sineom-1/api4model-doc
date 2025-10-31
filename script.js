@@ -628,5 +628,101 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // 联系我们弹窗功能
+    const contactModalBtn = document.getElementById('contactModalBtn');
+    const contactModal = document.getElementById('contactModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const copyWechatBtn = document.getElementById('copyWechatBtn');
+    const wechatId = 'SS991472';
+
+    // 显示弹窗
+    function showContactModal() {
+        if (contactModal) {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+        }
+    }
+
+    // 隐藏弹窗
+    function hideContactModal() {
+        if (contactModal) {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复背景滚动
+        }
+    }
+
+    // 点击联系我们按钮显示弹窗
+    if (contactModalBtn) {
+        contactModalBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showContactModal();
+        });
+    }
+
+    // 点击关闭按钮隐藏弹窗
+    if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            hideContactModal();
+        });
+    }
+
+    // 点击遮罩层关闭弹窗
+    if (contactModal) {
+        contactModal.addEventListener('click', function(e) {
+            if (e.target === contactModal) {
+                hideContactModal();
+            }
+        });
+    }
+
+    // ESC键关闭弹窗
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && contactModal && contactModal.classList.contains('active')) {
+            hideContactModal();
+        }
+    });
+
+    // 复制微信号功能
+    if (copyWechatBtn) {
+        copyWechatBtn.addEventListener('click', function() {
+            navigator.clipboard.writeText(wechatId).then(function() {
+                // 显示复制成功提示
+                const originalText = copyWechatBtn.querySelector('span').textContent;
+                copyWechatBtn.querySelector('span').textContent = '已复制!';
+                copyWechatBtn.style.background = '#059669';
+                
+                setTimeout(function() {
+                    copyWechatBtn.querySelector('span').textContent = originalText;
+                    copyWechatBtn.style.background = '';
+                }, 2000);
+            }).catch(function(err) {
+                console.error('复制失败:', err);
+                // 降级方案：使用传统复制方法
+                const textArea = document.createElement('textarea');
+                textArea.value = wechatId;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    const originalText = copyWechatBtn.querySelector('span').textContent;
+                    copyWechatBtn.querySelector('span').textContent = '已复制!';
+                    copyWechatBtn.style.background = '#059669';
+                    
+                    setTimeout(function() {
+                        copyWechatBtn.querySelector('span').textContent = originalText;
+                        copyWechatBtn.style.background = '';
+                    }, 2000);
+                } catch (err) {
+                    console.error('复制失败:', err);
+                    alert('复制失败，请手动复制：' + wechatId);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+    }
+
     console.log('XYAI VIP 会员体系说明页面已加载完成');
 });
