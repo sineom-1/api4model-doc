@@ -504,10 +504,7 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Claude Code 套餐',
             prices: {
                 daily: 2,
-                weekly: 12,
-                monthly: 48,
-                quarterly: 138,
-                yearly: 499
+                monthly: 48
             },
             limits: [
                 { label: 'Claude Code：', value: '30$/天' },
@@ -535,11 +532,8 @@ document.addEventListener('DOMContentLoaded', function() {
         'codex': {
             name: 'Codex 套餐',
             prices: {
-                daily: 5,
-                weekly: 30,
-                monthly: 118,
-                quarterly: 338,
-                yearly: 1199
+                monthly: 15,  // 月卡：15刀/月
+                daily: 90     // 天卡：90刀/天
             },
             limits: [
                 { label: 'Codex：', value: '90$/天' },
@@ -556,12 +550,23 @@ document.addEventListener('DOMContentLoaded', function() {
         weekly: '/周',
         monthly: '/月',
         quarterly: '/季',
-        yearly: '/年'
+        yearly: '/年',
+        balance: '/月'  // 余额卡
+    };
+    
+    // 周期按钮映射
+    const periodButtonLabels = {
+        daily: '天卡',
+        weekly: '周卡',
+        monthly: '月卡',
+        quarterly: '季卡',
+        yearly: '年卡',
+        balance: '余额卡'
     };
 
     // 套餐和周期切换功能
     const packageTabs = document.querySelectorAll('.package-tab');
-    const periodBtns = document.querySelectorAll('.period-btn');
+    const periodSelector = document.querySelector('.period-selector');
     const packageNameEl = document.getElementById('currentPackageName');
     const priceAmountEl = document.getElementById('currentPrice');
     const periodLabelEl = document.getElementById('currentPeriod');
@@ -569,6 +574,50 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let currentPackage = 'gpt-grok-claude';
     let currentPeriod = 'monthly';
+
+    // 更新周期按钮显示
+    function updatePeriodButtons() {
+        const data = pricingData[currentPackage];
+        const availablePeriods = Object.keys(data.prices);
+        
+        // 清空并重新创建周期按钮
+        periodSelector.innerHTML = '';
+        
+        availablePeriods.forEach(period => {
+            const btn = document.createElement('button');
+            btn.className = 'period-btn';
+            btn.setAttribute('data-period', period);
+            btn.textContent = periodButtonLabels[period];
+            
+            // 如果当前周期在可用周期中，保持选中状态
+            if (period === currentPeriod) {
+                btn.classList.add('active');
+            } else if (!availablePeriods.includes(currentPeriod)) {
+                // 如果当前周期不可用，选择第一个可用周期
+                if (period === availablePeriods[0]) {
+                    currentPeriod = period;
+                    btn.classList.add('active');
+                }
+            }
+            
+            // 添加点击事件
+            btn.addEventListener('click', function() {
+                // 移除所有激活状态
+                periodSelector.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                
+                // 添加当前激活状态
+                this.classList.add('active');
+                
+                // 更新当前周期
+                currentPeriod = this.getAttribute('data-period');
+                
+                // 更新价格显示
+                updatePricing();
+            });
+            
+            periodSelector.appendChild(btn);
+        });
+    }
 
     // 更新价格显示
     function updatePricing() {
@@ -606,27 +655,16 @@ document.addEventListener('DOMContentLoaded', function() {
             // 更新当前套餐
             currentPackage = this.getAttribute('data-package');
 
-            // 更新价格显示
-            updatePricing();
-        });
-    });
-
-    // 周期按钮切换
-    periodBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            // 移除所有激活状态
-            periodBtns.forEach(b => b.classList.remove('active'));
-
-            // 添加当前激活状态
-            this.classList.add('active');
-
-            // 更新当前周期
-            currentPeriod = this.getAttribute('data-period');
+            // 更新周期按钮
+            updatePeriodButtons();
 
             // 更新价格显示
             updatePricing();
         });
     });
+
+    // 初始化周期按钮
+    updatePeriodButtons();
 
     // 联系我们弹窗功能
     const contactModalBtn = document.getElementById('contactModalBtn');

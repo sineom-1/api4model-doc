@@ -1027,6 +1027,9 @@ img {
     box-shadow: 0 8px 32px rgba(79, 70, 229, 0.12);
     overflow: hidden;
     border: 1px solid rgba(79, 70, 229, 0.08);
+    width: 100%;
+    max-width: 1048px;
+    margin: 0 auto;
 }
 
 .tab-header {
@@ -1068,6 +1071,10 @@ img {
 .tab-content {
     display: none;
     padding: 2.5rem;
+    width: 100%;
+    max-width: 1048px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .tab-content.active {

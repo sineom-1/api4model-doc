@@ -1262,6 +1262,20 @@ section {
     .step-content p {
         margin-bottom: 8px;
     }
+    
+    .guide-tab-content {
+        padding: 15px;
+        min-height: 400px;
+    }
+    
+    .guide-tab-content h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .vscode-config-options {
+        min-height: 300px;
+    }
 }
 
 /* 滚动条样式 */
@@ -1339,6 +1353,9 @@ section {
     border: 1px solid #e5e7eb;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 1048px;
+    margin: 0 auto;
 }
 
 .guide-tab-header {
@@ -1374,10 +1391,20 @@ section {
 .guide-tab-content {
     display: none;
     padding: 30px;
+    min-height: 600px;
+    width: 100%;
+    max-width: 1048px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .guide-tab-content.active {
     display: block;
+}
+
+.guide-tab-content > * {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .guide-tab-content h3 {
@@ -1390,16 +1417,21 @@ section {
 /* 配置步骤 */
 .config-steps {
     margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
 }
 
 .config-step {
     display: flex;
-    margin-bottom: 40px;
     align-items: flex-start;
     padding: 25px;
     background: #f8fafc;
     border-radius: 12px;
     border: 1px solid #e5e7eb;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .config-step .step-number {
@@ -1478,6 +1510,8 @@ section {
     font-family: 'Courier New', monospace;
     font-size: 14px;
     line-height: 1.6;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .code-snippet code {
@@ -1492,6 +1526,7 @@ section {
     display: flex;
     gap: 10px;
     margin: 20px 0;
+    width: 100%;
 }
 
 .platform-tab-btn {
@@ -1518,10 +1553,12 @@ section {
 
 .platform-content {
     display: none;
+    width: 100%;
 }
 
 .platform-content.active {
     display: block;
+    width: 100%;
 }
 
 /* 配置提示 */
@@ -1534,6 +1571,8 @@ section {
     display: flex;
     align-items: flex-start;
     gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .tip-icon {
@@ -1566,6 +1605,9 @@ section {
     display: flex;
     flex-direction: column;
     gap: 30px;
+    min-height: 400px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .vscode-option {
@@ -1573,6 +1615,8 @@ section {
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .vscode-option h4 {
@@ -1629,6 +1673,7 @@ section {
 
     .guide-tab-content {
         padding: 20px;
+        min-height: 500px;
     }
 
     .config-step {
