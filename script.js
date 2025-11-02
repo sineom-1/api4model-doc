@@ -439,6 +439,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const pricingData = {
         'gpt-grok-claude': {
             name: 'GPT+Grok 套餐',
+            buyLink: 'https://www.houfaka.com/liebiao/D817103BB6C74A54',
             prices: {
                 daily: 6.99,
                 weekly: 35.99,
@@ -455,6 +456,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         'full-package': {
             name: '三合一全套餐',
+            buyLink: 'https://www.houfaka.com/liebiao/7C22CD66201185A3',
             prices: {
                 daily: 8.99,
                 weekly: 59.99,
@@ -472,8 +474,10 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         'gpt-only': {
             name: 'GPT 专属套餐',
+            buyLink: 'https://www.houfaka.com/liebiao/C0BDA814C68959F0',
             prices: {
                 daily: 4.99,
+                weekly: 19.99,
                 monthly: 49.99,
                 quarterly: 139.99,
                 yearly: 429.99
@@ -526,6 +530,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         'codex': {
             name: 'Codex 套餐',
+            buyLink: 'https://h5.m.goofish.com/item?id=990557266375',
             prices: {
                 daily: 6.99,
                 monthly: 69
@@ -566,6 +571,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const priceAmountEl = document.getElementById('currentPrice');
     const periodLabelEl = document.getElementById('currentPeriod');
     const limitsContentEl = document.getElementById('limitsContent');
+    const buyNowBtn = document.getElementById('buyNowBtn');
 
     let currentPackage = 'gpt-grok-claude';
     let currentPeriod = 'monthly';
@@ -636,6 +642,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="limit-value">${limit.value}</span>
             </div>
         `).join('');
+
+        // 更新购买链接
+        if (buyNowBtn && data.buyLink) {
+            buyNowBtn.href = data.buyLink;
+        }
     }
 
     // 套餐tab切换
@@ -660,6 +671,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 初始化周期按钮
     updatePeriodButtons();
+    
+    // 初始化价格显示和购买链接
+    updatePricing();
 
     // 联系我们弹窗功能
     const contactModalBtn = document.getElementById('contactModalBtn');
