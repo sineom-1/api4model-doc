@@ -572,6 +572,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const periodLabelEl = document.getElementById('currentPeriod');
     const limitsContentEl = document.getElementById('limitsContent');
     const buyNowBtn = document.getElementById('buyNowBtn');
+    const currentSkuEl = document.getElementById('currentSku');
 
     let currentPackage = 'gpt-grok-claude';
     let currentPeriod = 'monthly';
@@ -625,6 +626,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const data = pricingData[currentPackage];
         const price = data.prices[currentPeriod];
         const periodLabel = periodLabels[currentPeriod];
+        const periodButtonLabel = periodButtonLabels[currentPeriod];
 
         // 更新套餐名称
         packageNameEl.textContent = data.name;
@@ -634,6 +636,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // 更新周期标签
         periodLabelEl.textContent = periodLabel;
+
+        // 更新SKU徽章（天卡/周卡/月卡等）
+        if (currentSkuEl && periodButtonLabel) {
+            currentSkuEl.textContent = periodButtonLabel;
+        }
 
         // 更新使用限制
         limitsContentEl.innerHTML = data.limits.map(limit => `
